@@ -50,13 +50,17 @@ const About = () => (
     <section className="pt-28 pb-20 px-6 max-w-6xl mx-auto">
       {/* Bio */}
       <div className="flex flex-col lg:flex-row gap-12 mb-20">
-        {/* Photo placeholder */}
+        {/* Photo */}
         <motion.div {...fadeUp} className="lg:w-[40%] flex-shrink-0">
           <div
-            className="w-full aspect-[3/4] max-w-xs mx-auto border-2 border-primary rounded-lg flex items-center justify-center bg-card shadow-[8px_8px_0_hsl(var(--primary)/0.2)]"
+            className="w-full aspect-[3/4] max-w-xs mx-auto border-2 border-primary rounded-lg overflow-hidden bg-card shadow-[8px_8px_0_hsl(var(--primary)/0.2)]"
             style={{ transform: "rotate(-2deg)" }}
           >
-            <span className="font-mono text-primary text-lg">[ photo ]</span>
+            <img
+              src="/programming.jfif"
+              alt="Stanowisko programistyczne z kodem na ekranach"
+              className="w-full h-full object-cover"
+            />
           </div>
           <div className="flex flex-wrap gap-2 mt-6 justify-center">
             {stacks.map((s) => (

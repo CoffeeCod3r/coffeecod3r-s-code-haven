@@ -1,41 +1,83 @@
 import { motion } from "framer-motion";
 import PageTransition from "@/components/PageTransition";
 
-const projects = [
+type Project = {
+  emoji: string;
+  title: string;
+  tags: string[];
+  problem: string;
+  description: string;
+  features?: string[];
+  demo: string;
+  github: string;
+  dimmed?: boolean;
+};
+
+const projects: Project[] = [
   {
-    emoji: "🎵",
-    title: "SpotiSort",
-    tags: ["Spotify API", "React", "Node.js", "Express"],
-    problem: "You have 47 playlists and zero idea what's in them.",
+    emoji: "🎬",
+    title: "EventFlow",
+    tags: ["React", "Node.js", "OCR", "Excel Import", "Tailwind"],
+    problem: "Zarządzanie eventami i produkcją filmową? Excel to za mało.",
     description:
-      "Connect your Spotify, sort/filter/merge playlists, drag & drop reorder, smart deduplication, mood-based grouping.",
-    demo: "#",
-    github: "https://github.com/CoffeeCod3r",
-    dimmed: false,
+      "Kompleksowy system dla agencji eventowej i produkcji filmowej. Import budżetu z Excela, OCR faktur podwykonawców, harmonogram cash flow, moduł ofertowania z rewizjami, dziennik produkcji, protokoły odbioru i czat zespołowy.",
+    features: [
+      "📊 Import Excel",
+      "🤖 OCR Faktur",
+      "💰 Cash Flow",
+      "📝 Dziennik produkcji",
+      "💬 Czat zespołu",
+      "✅ Zadania",
+    ],
+    demo: "https://coffeecod3r.github.io/AgencjaEventowaWeb/",
+    github: "https://github.com/CoffeeCod3r/AgencjaEventowaWeb",
   },
-  // {
-  //   emoji: "🐱",
-  //   title: "CatBreedDetector",
-  //   tags: ["Cat API", "React", "ML Image API"],
-  //   problem: "What breed is my cat? Took me 3 days to find out. Now it takes 3 seconds.",
-  //   description:
-  //     "Upload any cat photo → AI identifies breed, shows temperament, fun facts, care tips.",
-  //   demo: "#",
-  //   github: "#",
-  //   dimmed: false,
-  // },
-  // {
-  //   emoji: "📱",
-  //   title: "Mobile App",
-  //   tags: ["React Native", "Expo", "in progress"],
-  //   problem: "Something that needed to exist on your phone.",
-  //   description:
-  //     "A mobile app currently in development. React Native. Details coming soon.",
-  //   demo: "",
-  //   github: "",
-  //   dimmed: false,
-  //   opacity: 0.7,
-  // },
+  {
+    emoji: "⚖️",
+    title: "Legal Office System",
+    tags: ["React", "TypeScript", "Tailwind", "Framer Motion", "System Zarządzania"],
+    problem: "Kancelaria potrzebuje porządku, a nie 15 różnych Exceli.",
+    description:
+      "Nowoczesny system do zarządzania kancelarią prawną. Zarządzanie użytkownikami z macierzą uprawnień, sprawy sądowe, zadania, terminy, dokumenty, czat wewnętrzny oraz moduł finansowy (faktury, MT940).",
+    features: [
+      "👥 Zarządzanie użytkownikami",
+      "📋 Macierz uprawnień ról",
+      "⚖️ Sprawy i terminy sądowe",
+      "📄 Przesyłanie i zatwierdzanie dokumentów",
+      "💰 Faktury i finanse",
+      "💬 Czat wewnętrzny",
+    ],
+    demo: "https://coffeecod3r.github.io/legal-office-system/",
+    github: "https://github.com/CoffeeCod3r/legal-office-system",
+  },
+  {
+    emoji: "📡",
+    title: "Morse Hacker Academy",
+    tags: ["React", "Web Audio API", "CSS Animations", "Gamification"],
+    problem: "Nauka Morse'a i kodowania? Powinna wyglądać jak hacking, nie jak szkoła.",
+    description:
+      "Cyberpunkowa platforma do nauki alfabetu Morse'a i programowania. Interaktywna tabela znaków z dźwiękiem i sygnałem świetlnym, dwukierunkowy tłumacz, trening słuchu, quizy, hacker terminal z komendami, coding challenges z fake AI asystentem oraz system XP, poziomów i osiągnięć.",
+    features: [
+      "◉ Alfabet Morse'a + audio",
+      "💡 Animowany sygnał świetlny",
+      "🎧 Trening słuchu",
+      "⟨/⟩ Coding Challenges",
+      "💻 Hacker Terminal",
+      "⚡ System XP & Achievements",
+    ],
+    demo: "https://coffeecod3r.github.io/morse-hacker-academy/",
+    github: "https://github.com/CoffeeCod3r/morse-hacker-academy",
+  },
+  {
+    emoji: "🤝",
+    title: "FairSplit",
+    tags: ["React", "TypeScript", "Tailwind CSS"],
+    problem: "Splitting shared expenses shouldn't require a spreadsheet.",
+    description:
+      "A simple bill-splitting app that calculates who owes whom and keeps shared costs fair and easy to settle.",
+    demo: "https://coffeecod3r.github.io/FairSplit/",
+    github: "https://github.com/CoffeeCod3r/FairSplit",
+  },
   {
     emoji: "☕",
     title: "???",
@@ -43,14 +85,14 @@ const projects = [
     problem: "The idea is good. The code is almost there.",
     description: "",
     demo: "",
-    github: "https://github.com/CoffeeCod3r",
+    github: "",
     dimmed: true,
   },
 ];
 
 const Projects = () => (
   <PageTransition>
-    <section className="pt-28 pb-20 px-6 max-w-5xl mx-auto">
+    <section className="pt-28 pb-20 px-6 max-w-6xl mx-auto">
       <motion.p
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -75,58 +117,72 @@ const Projects = () => (
         Real problems. Real code. Real coffee consumed.
       </motion.p>
 
-      <div className="grid md:grid-cols-2 gap-8">
-        {projects.map((p, i) => (
-          <motion.div
-            key={p.title}
+      <div className="grid lg:grid-cols-2 gap-8 items-start">
+        {projects.map((project, index) => (
+          <motion.article
+            key={project.title}
             initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            whileInView={{ opacity: project.dimmed ? 0.55 : 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: i * 0.12, duration: 0.5 }}
-            className="bg-card border-l-4 border-primary rounded-lg p-8 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_8px_30px_hsl(var(--primary)/0.15)]"
-            //style={{ opacity: p.opacity ?? (p.dimmed ? 0.5 : 1) }}
+            transition={{ delay: index * 0.1, duration: 0.5 }}
+            className="bg-card border-l-4 border-primary rounded-lg p-7 lg:p-8 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_8px_30px_hsl(var(--primary)/0.15)]"
           >
             <div className="flex flex-wrap gap-2 mb-4">
-              {p.tags.map((t) => (
+              {project.tags.map((tag) => (
                 <span
-                  key={t}
+                  key={tag}
                   className="font-mono text-xs px-3 py-1 border border-primary/30 text-muted-foreground rounded-full"
                 >
-                  {t}
+                  {tag}
                 </span>
               ))}
             </div>
+
             <div className="flex items-center gap-3 mb-3">
-              <span className="text-2xl">{p.emoji}</span>
-              <h3 className="text-2xl text-foreground">{p.title}</h3>
+              <span className="text-2xl" aria-hidden="true">{project.emoji}</span>
+              <h2 className="text-2xl text-foreground">{project.title}</h2>
             </div>
-            <p className="font-display italic text-primary text-lg mb-3">
-              {p.problem}
-            </p>
-            {p.description && (
-              <p className="text-muted-foreground mb-6">{p.description}</p>
+            <p className="font-display italic text-primary text-lg mb-3">{project.problem}</p>
+            {project.description && (
+              <p className="text-muted-foreground leading-relaxed mb-6">{project.description}</p>
             )}
-            {!p.dimmed && p.demo !== "" && (
-              <div className="flex gap-4">
+
+            {project.features && (
+              <div className="mb-7">
+                <p className="font-mono text-sm text-primary mb-3">⚡ key features:</p>
+                <ul className="grid sm:grid-cols-2 gap-x-4 gap-y-2 text-sm text-muted-foreground">
+                  {project.features.map((feature) => (
+                    <li key={feature}>{feature}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {!project.dimmed && project.demo && (
+              <div className="flex flex-wrap gap-4">
                 <a
-                  href={p.demo}
+                  href={project.demo}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-mono text-sm bg-primary text-primary-foreground px-4 py-2 rounded-md hover:scale-[1.03] transition-transform"
                 >
-                  Live Demo ↗
+                  🔗 Live Demo
                 </a>
                 <a
-                  href={p.github}
+                  href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-mono text-sm text-muted-foreground border border-border px-4 py-2 rounded-md hover:scale-[1.03] transition-transform"
                 >
-                  GitHub ↗
+                  🐙 GitHub
                 </a>
               </div>
             )}
-          </motion.div>
+
+            {project.dimmed && (
+              <p className="font-mono text-sm text-muted-foreground">⏳ brewing...</p>
+            )}
+          </motion.article>
         ))}
       </div>
     </section>
