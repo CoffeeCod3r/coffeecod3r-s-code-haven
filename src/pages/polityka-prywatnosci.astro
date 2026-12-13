@@ -1,0 +1,19 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE } from "../data/site";
+---
+<Base title="Polityka prywatności — CoffeeCod3r" description="Jak przetwarzam dane z formularza kontaktowego i czy ta strona używa ciasteczek.">
+  <section class="pt-28 pb-20 px-6 max-w-2xl mx-auto text-muted-foreground leading-relaxed space-y-4">
+    <h1 class="text-4xl text-foreground">Polityka prywatności</h1>
+    <p><strong class="text-foreground">Administrator danych:</strong> Michał „CoffeeCod3r”, Opole. Kontakt: <a class="text-primary underline" href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    <h2 class="text-2xl text-foreground pt-4">Jakie dane zbieram</h2>
+    <p>Tylko te, które sam wpisujesz w formularzu lub w wiadomości: imię lub nazwę firmy, e-mail lub telefon i treść zapytania.</p>
+    <h2 class="text-2xl text-foreground pt-4">Po co i na jakiej podstawie</h2>
+    <p>Aby odpowiedzieć na Twoje zapytanie i przesłać ofertę (art. 6 ust. 1 lit. a i b RODO – Twoja zgoda oraz działania przed zawarciem umowy). Dane przechowuję tak długo, jak trwa rozmowa, a potem do czasu wygaśnięcia roszczeń lub do wycofania zgody.</p>
+    <h2 class="text-2xl text-foreground pt-4">Twoje prawa</h2>
+    <p>Masz prawo dostępu do danych, sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia oraz wycofania zgody w każdej chwili. Możesz też złożyć skargę do Prezesa UODO.</p>
+    <h2 class="text-2xl text-foreground pt-4">Ciasteczka</h2>
+    <p>Ta strona nie używa ciasteczek śledzących ani analitycznych. Czcionki pobierane są z Google Fonts, co oznacza kontakt z serwerami Google.</p>
+    <p class="text-xs font-mono">Wersja robocza – przed publikacją warto ją przejrzeć z prawnikiem i uzupełnić o dane rejestrowe działalności.</p>
+  </section>
+</Base>

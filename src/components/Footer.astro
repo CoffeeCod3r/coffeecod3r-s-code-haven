@@ -1,0 +1,26 @@
+---
+import { SITE } from "../data/site";
+---
+<footer class="relative z-10 py-10 px-6 border-t border-border/20">
+  <div class="max-w-6xl mx-auto grid gap-6 md:grid-cols-3 text-sm">
+    <div>
+      <p class="font-mono text-foreground mb-2">☕ CoffeeCod3r</p>
+      <p class="text-muted-foreground">Strony, menu QR i automatyzacje dla firm z Opola i okolic.</p>
+    </div>
+    <div class="font-mono text-xs text-muted-foreground space-y-1">
+      <p class="text-foreground text-sm">Kontakt</p>
+      <p><a class="hover:text-primary" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      {SITE.phone && <p><a class="hover:text-primary" href={`tel:${SITE.phone.replace(/\s/g, "")}`}>{SITE.phone}</a></p>}
+      <p>Odpowiedź {SITE.reply}</p>
+    </div>
+    <div class="font-mono text-xs text-muted-foreground space-y-1">
+      <p class="text-foreground text-sm">Info</p>
+      <p><a class="hover:text-primary" href="/polityka-prywatnosci">Polityka prywatności</a></p>
+      <p><a class="hover:text-primary" href="/portfolio">Portfolio (EN)</a></p>
+      <p>INF.03 ✓ · INF.04 ✓</p>
+    </div>
+  </div>
+  <p class="max-w-6xl mx-auto mt-6">
+    <a href="https://www.flaticon.com/free-icons/coffee" title="coffee icons" target="_blank" rel="noopener noreferrer" class="font-mono text-[11px] text-muted-foreground transition-colors hover:text-primary">Coffee icons created by Magnific - Flaticon</a>
+  </p>
+</footer>

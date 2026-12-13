@@ -1,0 +1,78 @@
+---
+import { ClientRouter } from "astro:transitions";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import CustomCursor from "../components/CustomCursor";
+import "../index.css";
+import dmSansUrl from "@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff2?url";
+import dmSerifUrl from "@fontsource/dm-serif-display/files/dm-serif-display-latin-400-normal.woff2?url";
+import monoUrl from "@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2?url";
+import "@fontsource/dm-sans/latin-400.css";
+import "@fontsource/dm-sans/latin-ext-400.css";
+import "@fontsource/dm-sans/latin-600.css";
+import "@fontsource/dm-sans/latin-ext-600.css";
+import "@fontsource/dm-sans/latin-700.css";
+import "@fontsource/dm-sans/latin-ext-700.css";
+import "@fontsource/jetbrains-mono/latin-400.css";
+import "@fontsource/jetbrains-mono/latin-ext-400.css";
+import "@fontsource/jetbrains-mono/latin-600.css";
+import "@fontsource/jetbrains-mono/latin-ext-600.css";
+import "@fontsource/dm-serif-display/latin-400.css";
+import "@fontsource/dm-serif-display/latin-ext-400.css";
+import "@fontsource/dm-serif-display/latin-400-italic.css";
+import "@fontsource/dm-serif-display/latin-ext-400-italic.css";
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: string;
+}
+const { title, description, lang = "pl" } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="CoffeeCod3r" />
+    <meta name="theme-color" content="#0d0d0d" />
+    <link rel="preload" as="font" type="font/woff2" href={dmSansUrl} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={dmSerifUrl} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={monoUrl} crossorigin />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/coffee-favicon.png" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === "pl" ? "pl_PL" : "en_US"} />
+    <meta name="twitter:card" content="summary" />
+    <ClientRouter />
+    <script is:inline>
+      // Stare adresy z # (np. /#/about) -> nowe adresy
+      (function () {
+        var map = { "#/about": "/portfolio/o-mnie", "#/projects": "/portfolio/projekty", "#/contact": "/kontakt" };
+        var target = map[location.hash];
+        if (location.pathname === "/" && target) location.replace(target);
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="grain">
+      <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+        <div class="absolute -top-32 -left-32 w-[500px] h-[500px] rounded-full bg-primary/5 blur-[120px]"></div>
+        <div class="absolute -bottom-32 -right-32 w-[400px] h-[400px] rounded-full bg-terminal-green/5 blur-[120px]"></div>
+        <div class="absolute top-1/2 right-0 w-[300px] h-[300px] rounded-full bg-primary/3 blur-[100px]"></div>
+      </div>
+      <CustomCursor client:media="(min-width: 768px)" transition:persist />
+      <Header />
+      <main class="relative z-10 min-h-screen" transition:animate="fade">
+        <slot />
+      </main>
+      <Footer />
+    </div>
+  </body>
+</html>

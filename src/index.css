@@ -10,11 +10,11 @@
     --card: 0 0% 10.2%;
     --card-foreground: 37 29% 93%;
     --primary: 25 52% 50%;
-    --primary-foreground: 37 29% 93%;
+    --primary-foreground: 0 0% 6%;
     --secondary: 0 0% 7.8%;
     --secondary-foreground: 37 29% 93%;
     --muted: 0 0% 10.2%;
-    --muted-foreground: 0 0% 42%;
+    --muted-foreground: 0 0% 64%;
     --accent: 25 52% 50%;
     --accent-foreground: 37 29% 93%;
     --terminal-green: 142 69% 58%;
@@ -131,3 +131,15 @@
     display: none;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker, .animate-pulse-dot, .brew-fill, .animate-pulse { animation: none !important; }
+  .nav-link::after { transition: none; }
+}
+
+/* Wejścia hero bez JS */
+@keyframes fade-up { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.fade-up { animation: fade-up .5s ease-out both; }
+.fade-in { animation: fade-in .6s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .fade-up, .fade-in { animation: none; } }

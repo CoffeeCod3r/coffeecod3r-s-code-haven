@@ -1,0 +1,106 @@
+---
+import Base from "../../layouts/Base.astro";
+import { SITE, yearsCoding } from "../../data/site";
+
+const stats = [
+  { value: yearsCoding, label: "years coding" },
+  { value: 2, label: "years building real projects" },
+  { value: 2, label: "certified (INF.03 + INF.04)" },
+  { value: null, label: "coffees consumed", display: "∞" },
+];
+const ticker = "WEB DEV · MOBILE APPS · REACT · NODE.JS · INF.03 ✓ · INF.04 ✓ · COFFEE ADDICT · REACT NATIVE · ".repeat(4);
+---
+<Base lang="en" title="CoffeeCod3r — Developer Portfolio" description="Full-stack developer from Opole, Poland. React, Node.js and too much coffee.">
+  <section class="min-h-screen flex items-center pt-20 px-6">
+    <div class="max-w-6xl mx-auto w-full flex flex-col lg:flex-row items-center gap-12">
+      <div class="flex-1 lg:w-[60%]">
+        <p class="font-mono text-terminal-green text-sm mb-4 fade-in" aria-label="hello_world.js">
+          <span id="typewriter" data-text="> hello_world.js">&gt; hello_world.js</span><span class="animate-pulse">|</span>
+        </p>
+        <h1 class="text-foreground leading-tight" style="font-size: clamp(3rem, 6vw, 6rem)">
+          Hi, I'm<br /><span class="text-primary">CoffeeCod3r</span>
+        </h1>
+        <p class="text-muted-foreground text-lg mt-6 max-w-lg fade-up" style="animation-delay:.2s">
+          {SITE.age} y/o dev. {yearsCoding} years of coding. Still the most fun thing I know.
+        </p>
+        <div class="flex gap-4 mt-8 fade-up" style="animation-delay:.35s">
+          <a href="/portfolio/projekty" class="px-6 py-3 bg-primary text-primary-foreground font-mono text-sm rounded-md hover:scale-[1.03] transition-transform">See my projects →</a>
+          <a href="/portfolio/o-mnie" class="px-6 py-3 border border-primary text-primary font-mono text-sm rounded-md hover:scale-[1.03] transition-transform">About me</a>
+        </div>
+      </div>
+      <div class="flex-1 lg:w-[40%] w-full h-[300px] lg:h-[500px] fade-in" style="animation-delay:.3s">
+        <div id="scene" class="w-full h-full min-h-[300px]" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="w-full overflow-hidden border-y border-border/20 py-4 mt-20" aria-hidden="true">
+    <div class="animate-ticker whitespace-nowrap">
+      <span class="font-mono text-sm uppercase text-muted-foreground tracking-widest">{ticker}</span>
+    </div>
+  </div>
+
+  <section class="max-w-6xl mx-auto px-6 py-16">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+      {stats.map((s) => (
+        <div class="bg-card border-t-2 border-primary rounded-lg p-6 text-center">
+          <span class="count text-4xl lg:text-5xl font-bold text-primary" data-target={s.value ?? ""}>{s.display ?? s.value}</span>
+          <p class="font-mono text-xs text-muted-foreground mt-2 uppercase">{s.label}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<script>
+  function init() {
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const tw = document.getElementById("typewriter");
+    if (tw && !reduced) {
+      const text = tw.dataset.text ?? "";
+      tw.textContent = "";
+      let i = 0;
+      const t = setInterval(() => {
+        tw.textContent = text.slice(0, ++i);
+        if (i >= text.length) clearInterval(t);
+      }, 80);
+    }
+    const counters = document.querySelectorAll<HTMLElement>(".count[data-target]");
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        io.unobserve(e.target);
+        const el = e.target as HTMLElement;
+        const target = Number(el.dataset.target);
+        if (!el.dataset.target || reduced) continue;
+        const start = performance.now();
+        const step = (now: number) => {
+          const p = Math.min((now - start) / 1500, 1);
+          el.textContent = String(Math.floor(p * target));
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
+    });
+    counters.forEach((c) => io.observe(c));
+
+    // Animacja 3D: dopiero po załadowaniu strony + chwili spokoju lub po pierwszej interakcji.
+    const scene = document.getElementById("scene");
+    if (scene && !scene.dataset.started) {
+      const events = ["pointerdown", "keydown", "scroll", "mousemove"];
+      let timer: ReturnType<typeof setTimeout>;
+      const start = () => {
+        events.forEach((e) => window.removeEventListener(e, start));
+        clearTimeout(timer);
+        if (scene.dataset.started) return;
+        scene.dataset.started = "1";
+        import("../../scripts/mountScene").then((m) => m.mountScene(scene));
+      };
+      events.forEach((e) => window.addEventListener(e, start, { once: true, passive: true }));
+      const arm = () => { timer = setTimeout(start, 10000); };
+      if (document.readyState === "complete") arm();
+      else window.addEventListener("load", arm, { once: true });
+    }
+  }
+  document.addEventListener("astro:page-load", init);
+</script>

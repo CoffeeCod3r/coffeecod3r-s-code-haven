@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import PageTransition from "@/components/PageTransition";
+import { SITE, yearsCoding } from "@/data/site";
 
 const stacks = [
   "HTML",
@@ -20,9 +21,8 @@ const brewingCards = [
 ];
 
 const timeline = [
-  { year: "2012", text: "First line of code. Age 12. Pure curiosity." },
-  { year: "2018", text: "Started taking it seriously. JS clicked." },
-  { year: "2020", text: "Started programming technical school. Let's go." },
+  { year: String(SITE.codingSince), text: "First line of code. Age 12. Pure curiosity." },
+  { year: "2020", text: "Started programming technical school. JS finally clicked. Let's go." },
   { year: "2022", text: "First real project shipped." },
   {
     year: "2024",
@@ -87,7 +87,7 @@ const About = () => (
             transition={{ delay: 0.1 }}
             className="text-3xl lg:text-4xl text-foreground mb-6"
           >
-            7 years ago I wrote my first line of code. I haven't stopped since.
+            {yearsCoding} years ago I wrote my first line of code. I haven't stopped since.
           </motion.h2>
           <motion.p
             {...fadeUp}
@@ -95,19 +95,20 @@ const About = () => (
             className="text-muted-foreground leading-relaxed mb-4"
           >
             It started when I was 12 — pure curiosity, a YouTube tutorial, and a
-            broken calculator app. Now I'm 19, building full-stack web apps and
+            broken calculator app. Now I'm {SITE.age}, building full-stack web apps and
             mobile apps. I started technikum programistyczne in 2020, passed
             INF.03 in 2024 and INF.04 in 2026, and completed two professional
-            internships (2024 & 2026).
+            internships.
           </motion.p>
           <motion.p
             {...fadeUp}
             transition={{ delay: 0.3 }}
             className="text-muted-foreground leading-relaxed"
           >
-            I code from pure passion, not for money. The moment something
-            finally clicks after hours of debugging? That's the feeling I chase.
-            Web, mobile, backend — I want to build it all.
+            The moment something finally clicks after hours of debugging? That's the
+            feeling I chase. I build websites and apps for real businesses —
+            web, mobile, backend — and I like it when the result pays off for
+            the client.
           </motion.p>
         </div>
       </div>

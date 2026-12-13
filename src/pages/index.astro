@@ -1,0 +1,67 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE } from "../data/site";
+
+const offers = [
+  { name: "Start", price: "od 390 zł", text: "Profil Google + menu QR. Klienci Cię znajdą, a menu zeskanują telefonem." },
+  { name: "Wizytówka", price: "od 800 zł", text: "Jedna szybka strona z ofertą, mapą i kontaktem. Widoczna w Google." },
+  { name: "Firma", price: "od 1500 zł", text: "3–5 podstron: oferta, o nas, cennik, kontakt. Dla firm, które chcą więcej." },
+  { name: "Systemy i automatyzacje", price: "wycena", text: "Rezerwacje, formularze, powiadomienia, proste aplikacje. Wycena po rozmowie." },
+  { name: "Opieka", price: "od 79 zł/mies.", text: "Aktualizacje, drobne zmiany i kopie zapasowe. Ty prowadzisz firmę." },
+];
+const promises = [
+  "Zaliczka 50%, reszta po odbiorze",
+  "Domena zawsze na Ciebie – nie stracisz jej",
+  "Stały termin ustalony na początku",
+  "2 rundy poprawek w cenie",
+  "Faktura przez Useme",
+  `Odpowiedź ${SITE.reply}`,
+];
+---
+<Base title="Strony internetowe i menu QR dla firm z Opola | CoffeeCod3r" description="Szybkie strony-wizytówki, menu QR i proste automatyzacje dla firm z Opola i okolic. Stały termin, domena na Ciebie, darmowy szkic.">
+  <section class="min-h-[80vh] flex items-center pt-28 pb-16 px-6">
+    <div class="max-w-6xl mx-auto w-full">
+      <p class="font-mono text-terminal-green text-sm mb-4">&gt; strony_dla_firm.sh</p>
+      <h1 class="text-foreground leading-tight max-w-3xl" style="font-size: clamp(2.4rem, 6vw, 4.5rem)">
+        Strona, która <span class="text-primary">przyprowadza klientów</span>. Z Opola.
+      </h1>
+      <p class="text-muted-foreground text-lg mt-6 max-w-xl">
+        Robię szybkie strony, menu QR i proste automatyzacje dla barberów, salonów, gastronomii, warsztatów i kancelarii. Kawa + kod, stały termin i zero ukrytych kosztów.
+      </p>
+      <div class="flex flex-wrap gap-4 mt-8">
+        <a href="/kontakt?temat=szkic" class="px-6 py-3 bg-primary text-primary-foreground font-mono text-sm rounded-md hover:scale-[1.03] transition-transform">Darmowy szkic →</a>
+        <a href="#oferta" class="px-6 py-3 border border-primary text-primary font-mono text-sm rounded-md hover:scale-[1.03] transition-transform">Zobacz ofertę</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="oferta" class="max-w-6xl mx-auto px-6 py-16 scroll-mt-24">
+    <h2 class="text-3xl lg:text-4xl text-foreground mb-8">Oferta</h2>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {offers.map((o) => (
+        <article class="bg-card border-t-2 border-primary rounded-lg p-6">
+          <p class="font-mono text-xs text-muted-foreground uppercase mb-1">{o.name}</p>
+          <p class="text-2xl text-primary mb-3">{o.price}</p>
+          <p class="text-muted-foreground">{o.text}</p>
+        </article>
+      ))}
+    </div>
+    <ul class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm text-foreground">
+      {promises.map((p) => <li class="font-mono"><span class="text-terminal-green">✓</span> {p}</li>)}
+    </ul>
+  </section>
+
+  <section id="realizacje" class="max-w-6xl mx-auto px-6 py-16 scroll-mt-24">
+    <h2 class="text-3xl lg:text-4xl text-foreground mb-4">Realizacje</h2>
+    <p class="text-muted-foreground max-w-2xl mb-6">
+      Strony dla pierwszych klientów jeszcze powstają, więc nie pokażę Ci cudzych logo ani opinii. Zobacz za to działające projekty demonstracyjne, które zrobiłem sam.
+    </p>
+    <a href="/portfolio/projekty" class="inline-block px-6 py-3 border border-primary text-primary font-mono text-sm rounded-md hover:scale-[1.03] transition-transform">Zobacz projekty demonstracyjne →</a>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-6 py-16 text-center">
+    <h2 class="text-3xl lg:text-4xl text-foreground mb-4">Zacznijmy od darmowego szkicu</h2>
+    <p class="text-muted-foreground mb-6">Opisz firmę w kilku zdaniach. Odpowiem {SITE.reply}.</p>
+    <a href="/kontakt?temat=szkic" class="inline-block px-8 py-3 bg-primary text-primary-foreground font-mono text-sm rounded-md hover:scale-[1.03] transition-transform">Darmowy szkic →</a>
+  </section>
+</Base>

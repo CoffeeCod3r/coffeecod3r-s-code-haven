@@ -1,11 +1,13 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useRef, useMemo, useEffect } from "react";
 import * as THREE from "three";
+import { useReducedMotion } from "framer-motion";
 
 const WireframeShape = () => {
   const meshRef = useRef<THREE.Mesh>(null);
   const mouseRef = useRef({ x: 0, y: 0 });
   const { size } = useThree();
+  const reduced = useReducedMotion();
 
   const geometry = useMemo(() => new THREE.TorusKnotGeometry(1.5, 0.5, 100, 16), []);
 
@@ -19,7 +21,7 @@ const WireframeShape = () => {
   }, [size]);
 
   useFrame((_, delta) => {
-    if (meshRef.current) {
+    if (meshRef.current && !reduced) {
       meshRef.current.rotation.y += delta * 0.3;
       meshRef.current.rotation.x += delta * 0.1;
       // Mouse parallax tilt
@@ -43,7 +45,7 @@ const WireframeShape = () => {
   );
 };
 
-const CoffeeScene = () => (
+const CoffeeSceneCanvas = () => (
   <div className="w-full h-full min-h-[300px]">
     <Canvas camera={{ position: [0, 0, 6], fov: 50 }} style={{ background: "transparent" }}>
       <ambientLight intensity={0.5} />
@@ -54,4 +56,4 @@ const CoffeeScene = () => (
   </div>
 );
 
-export default CoffeeScene;
+export default CoffeeSceneCanvas;

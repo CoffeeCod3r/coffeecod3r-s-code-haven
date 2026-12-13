@@ -1,0 +1,45 @@
+---
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const links = [
+  { href: "/", label: "Strona główna", match: (p: string) => p === "/" },
+  { href: "/#oferta", label: "Oferta", match: () => false },
+  { href: "/#realizacje", label: "Realizacje", match: () => false },
+  { href: "/portfolio", label: "Portfolio", match: (p: string) => p.startsWith("/portfolio") },
+  { href: "/kontakt", label: "Kontakt", match: (p: string) => p === "/kontakt" },
+];
+---
+<nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-background/60 border-b border-border/30" aria-label="Menu główne">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
+    <a href="/" class="font-mono text-lg font-bold text-foreground hover:text-primary transition-colors">☕ CoffeeCod3r</a>
+    <div class="hidden lg:flex items-center gap-8">
+      {links.map((l) => (
+        <a href={l.href} class:list={["nav-link font-mono text-sm transition-colors hover:text-primary", l.match(path) ? "active text-primary" : "text-muted-foreground"]} aria-current={l.match(path) ? "page" : undefined}>{l.label}</a>
+      ))}
+      <a href="/kontakt?temat=szkic" class="px-4 py-2 bg-primary text-primary-foreground font-mono text-sm rounded-md hover:scale-[1.03] transition-transform">Darmowy szkic</a>
+    </div>
+    <button id="menu-toggle" class="lg:hidden text-foreground p-2 -mr-2" aria-expanded="false" aria-controls="mobile-menu" aria-label="Otwórz menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+    </button>
+  </div>
+  <div id="mobile-menu" class="hidden lg:hidden bg-surface border-t border-border/30">
+    <div class="flex flex-col px-6 py-4 gap-4">
+      {links.map((l) => (
+        <a href={l.href} class:list={["font-mono text-sm py-1", l.match(path) ? "text-primary" : "text-muted-foreground"]}>{l.label}</a>
+      ))}
+      <a href="/kontakt?temat=szkic" class="px-4 py-3 bg-primary text-primary-foreground font-mono text-sm rounded-md text-center">Darmowy szkic</a>
+    </div>
+  </div>
+</nav>
+<script>
+  function init() {
+    const btn = document.getElementById("menu-toggle");
+    const menu = document.getElementById("mobile-menu");
+    if (!btn || !menu) return;
+    btn.addEventListener("click", () => {
+      const open = menu.classList.toggle("hidden") === false;
+      btn.setAttribute("aria-expanded", String(open));
+      btn.setAttribute("aria-label", open ? "Zamknij menu" : "Otwórz menu");
+    });
+  }
+  document.addEventListener("astro:page-load", init);
+</script>

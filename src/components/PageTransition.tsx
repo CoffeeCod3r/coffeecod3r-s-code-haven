@@ -1,15 +1,12 @@
-import { motion } from "framer-motion";
+import { MotionConfig } from "framer-motion";
 import { ReactNode } from "react";
 
+// Przejścia między stronami robi ClientRouter (View Transitions).
+// MotionConfig: wszystkie animacje szanują prefers-reduced-motion.
 const PageTransition = ({ children }: { children: ReactNode }) => (
-  <motion.div
-    initial={{ opacity: 0, y: 20 }}
-    animate={{ opacity: 1, y: 0 }}
-    exit={{ opacity: 0, y: 20 }}
-    transition={{ duration: 0.4 }}
-  >
-    {children}
-  </motion.div>
+  <MotionConfig reducedMotion="user">
+    <div>{children}</div>
+  </MotionConfig>
 );
 
 export default PageTransition;
