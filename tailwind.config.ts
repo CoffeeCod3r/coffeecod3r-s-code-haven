@@ -14,9 +14,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ['"DM Serif Display"', 'serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
-        sans: ['"DM Sans"', 'sans-serif'],
+        display: ['"Fraunces"', 'Georgia', 'serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        sans: ['"Inter"', 'system-ui', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -24,10 +24,14 @@ export default {
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
-        surface: "hsl(var(--surface))",
+        surface: { DEFAULT: "hsl(var(--surface))", 2: "hsl(var(--surface-2))" },
+        cream: "hsl(var(--cream))",
+        paper: "hsl(var(--paper))",
+        ink: { DEFAULT: "hsl(var(--ink))", muted: "hsl(var(--ink-muted))", accent: "hsl(var(--ink-accent))" },
         "terminal-green": "hsl(var(--terminal-green))",
         primary: {
           DEFAULT: "hsl(var(--primary))",
+          hover: "hsl(var(--primary-hover))",
           foreground: "hsl(var(--primary-foreground))",
         },
         secondary: {
@@ -56,9 +60,26 @@ export default {
         },
       },
       borderRadius: {
+        xl: "var(--radius-xl)",
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        sm: "var(--radius-sm)",
+      },
+      fontSize: {
+        "step--1": "var(--step--1)",
+        "step-0": "var(--step-0)",
+        "step-1": "var(--step-1)",
+        "step-2": "var(--step-2)",
+        "step-3": ["var(--step-3)", { lineHeight: "1.15" }],
+        "step-4": ["var(--step-4)", { lineHeight: "1.1" }],
+        "step-5": ["var(--step-5)", { lineHeight: "1.05" }],
+      },
+      boxShadow: {
+        "warm-sm": "var(--shadow-sm)",
+        "warm-md": "var(--shadow-md)",
+        "warm-lg": "var(--shadow-lg)",
+        "warm-cream": "var(--shadow-cream)",
+        glow: "var(--glow)",
       },
       keyframes: {
         "accordion-down": {

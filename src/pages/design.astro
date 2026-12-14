@@ -1,0 +1,136 @@
+---
+import Base from "../layouts/Base.astro";
+import { Button, Badge, Card, Section, PricingCard, Faq, Testimonial, TerminalBadge } from "../components/ui";
+import { LoadingDemo, TypingDemo, CounterDemo } from "../components/design/DesignDemos";
+import CupCursorToggle from "../components/ui/CupCursorToggle.astro";
+import { palette, pairs, contrast } from "../styles/contrast";
+
+const swatches = [
+  ["espresso", "Tło", "--background"], ["surface", "Powierzchnia 1", "--surface"], ["surface2", "Powierzchnia 2 / karta", "--surface-2"],
+  ["karmel", "Akcent karmel", "--primary"], ["karmelHover", "Akcent hover", "--primary-hover"], ["krem", "Krem (tekst / sekcja)", "--foreground / --cream"],
+  ["muted", "Tekst przygaszony", "--muted-foreground"], ["terminal", "Zieleń terminala", "--terminal-green"],
+] as const;
+const rows = pairs.map((p) => ({ ...p, ratio: contrast(palette[p.fg], palette[p.bg]) }));
+const steps = [["step-5", "Display"], ["step-4", "H1"], ["step-3", "H2"], ["step-2", "H3"], ["step-1", "Lead"], ["step-0", "Tekst"], ["step--1", "Mały tekst"]];
+const faq = [
+  { q: "Pytanie nr 1 (rozwinięte domyślnie)", a: "Odpowiedź. Accordion działa z klawiatury: Enter/Spacja otwiera, strzałki ↑↓ przechodzą między pytaniami, Home/End na początek i koniec." },
+  { q: "Pytanie nr 2", a: "To jest tekst przykładowy do podglądu komponentu." },
+  { q: "Pytanie nr 3", a: "Kolejny tekst przykładowy." },
+];
+---
+<Base noindex stickyCta title="Design system — CoffeeCod3r" description="Podgląd komponentów i animacji (strona wewnętrzna).">
+  <section class="px-6 pb-12 pt-28">
+    <div class="container-grid p-0">
+      <TerminalBadge text="design_system.md" />
+      <h1 class="mt-4 text-step-4">Design system</h1>
+      <p class="mt-3 max-w-2xl text-step-1 text-muted-foreground">Espresso + karmel + terminal. Strona wewnętrzna: <code>noindex</code>, poza mapą strony.</p>
+      <nav class="mt-6 flex flex-wrap gap-3 font-mono text-sm" aria-label="Spis treści">
+        {["kolory", "typografia", "siatka", "komponenty", "ruch"].map((a) => <a class="text-primary underline-offset-4 hover:underline" href={`#${a}`}>#{a}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  <Section id="kolory" eyebrow="kolory" title="Paleta i kontrast WCAG AA" lead="Każda para kolorów używana na stronie ma policzony współczynnik kontrastu (tekst ≥ 4,5:1).">
+    <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
+      {swatches.map(([k, label, v], i) => (
+        <div data-reveal style={`--i:${i}`} class="overflow-hidden rounded-lg border border-border bg-surface">
+          <div class="h-20" style={`background:${palette[k]}`}></div>
+          <div class="p-3"><p class="text-sm font-semibold">{label}</p><p class="font-mono text-xs text-muted-foreground">{palette[k]}</p><p class="font-mono text-[11px] text-muted-foreground">{v}</p></div>
+        </div>
+      ))}
+    </div>
+    <div class="mt-10 overflow-x-auto rounded-lg border border-border">
+      <table class="w-full text-left text-sm">
+        <caption class="sr-only">Kontrast par kolorów</caption>
+        <thead class="bg-surface font-mono text-xs text-muted-foreground"><tr><th scope="col" class="p-3">Podgląd</th><th scope="col" class="p-3">Zastosowanie</th><th scope="col" class="p-3">Tekst / tło</th><th scope="col" class="p-3">Kontrast</th><th scope="col" class="p-3">AA</th></tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr class="border-t border-border">
+              <td class="p-3"><span class="inline-block rounded px-3 py-1 font-semibold" style={`color:${palette[r.fg]};background:${palette[r.bg]};border:1px solid #3a3028`}>Aa</span></td>
+              <td class="p-3">{r.use}</td>
+              <td class="p-3 font-mono text-xs text-muted-foreground">{palette[r.fg]} / {palette[r.bg]}</td>
+              <td class="p-3 font-mono">{r.ratio.toFixed(2)}:1</td>
+              <td class="p-3 font-mono">{r.ratio >= r.min ? <span class="text-terminal-green">✓ spełnia</span> : <span class="text-destructive">✗ za niski</span>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-4 text-sm text-muted-foreground">Uwaga: karmel <code>#c8773a</code> na kremie ma tylko 2,84:1 – na jasnym tle jest wyłącznie wypełnieniem (przyciski z ciemnym tekstem), a tekst akcentowy to ciemny karmel <code>#8a4510</code> (5,95:1).</p>
+  </Section>
+
+  <Section id="typografia" tone="surface" eyebrow="typografia" title="Fraunces + Inter + JetBrains Mono" lead="Czcionki self-hosted (woff2, latin + latin-ext, Inter 400/600, Fraunces 600), font-display: swap, preload tylko Inter i Fraunces.">
+    <div class="space-y-6">
+      {steps.map(([s, label]) => (
+        <div data-reveal class="grid items-baseline gap-2 border-b border-border pb-4 md:grid-cols-[160px_1fr]">
+          <p class="font-mono text-xs text-muted-foreground">text-{s} · {label}</p>
+          <p class={`text-${s} ${["step-0", "step--1", "step-1"].includes(s) ? "font-sans" : "font-display font-semibold"}`}>Żółć gęślą jaźń – zażółć łąkę</p>
+        </div>
+      ))}
+      <p class="font-mono text-sm text-terminal-green">&gt; font-mono · JetBrains Mono – detale i terminal</p>
+    </div>
+  </Section>
+
+  <Section id="siatka" eyebrow="siatka" title="12 kolumn, odstępy co 8 px" lead="Klasy: .container-grid, .grid-12, col-span-*. Zaokrąglenia 12 / 16 / 20 px, ciepłe cienie.">
+    <div class="grid-12 gap-y-2">
+      {Array.from({ length: 12 }).map((_, i) => <div class="col-span-1 hidden h-12 rounded-sm bg-primary/20 text-center font-mono text-xs leading-[3rem] lg:block">{i + 1}</div>)}
+      <div class="col-span-4 h-12 rounded-sm bg-primary/20 lg:hidden"></div>
+    </div>
+    <div class="mt-8 grid gap-6 md:grid-cols-3">
+      {[["rounded-sm", "12 px", "shadow-warm-sm"], ["rounded-lg", "16 px", "shadow-warm-md"], ["rounded-xl", "20 px", "shadow-warm-lg"]].map(([r, l, sh]) => (
+        <div class={`${r} ${sh} bg-card p-6`}><p class="font-mono text-sm">{r} · {l}</p><p class="text-sm text-muted-foreground">{sh}</p></div>
+      ))}
+    </div>
+    <div class="mt-8 flex flex-wrap items-end gap-2">
+      {[1, 2, 3, 4, 5, 6, 8, 10].map((n) => <div class="text-center"><div class="bg-primary/40" style={`width:${n * 8}px;height:${n * 8}px`}></div><p class="mt-1 font-mono text-[11px] text-muted-foreground">{n * 8}</p></div>)}
+    </div>
+  </Section>
+
+  <Section id="komponenty" tone="surface" eyebrow="komponenty" title="Button, Badge, Card, TerminalBadge">
+    <div class="space-y-10">
+      <div class="flex flex-wrap items-center gap-4">
+        <Button>Primary</Button><Button variant="secondary">Secondary</Button><Button variant="ghost">Ghost</Button>
+        <Button size="lg">Duży</Button><Button disabled>Wyłączony</Button><Button loading>Ładowanie</Button><LoadingDemo client:visible />
+      </div>
+      <div class="flex flex-wrap gap-3"><Badge>Domyślny</Badge><Badge tone="accent">Karmel</Badge><Badge tone="green">Terminal</Badge><TerminalBadge text="hello_firmo.js" /></div>
+      <div class="grid gap-6 md:grid-cols-3">
+        <Card index={0} hoverable><h3 class="text-step-1">Card</h3><p class="mt-2 text-muted-foreground">Ciemna karta z karmelową krawędzią.</p></Card>
+        <Card index={1} hoverable><h3 class="text-step-1">Stagger</h3><p class="mt-2 text-muted-foreground">Karty wchodzą co 70 ms.</p></Card>
+        <Card index={2} hoverable><h3 class="text-step-1">Hover</h3><p class="mt-2 text-muted-foreground">Lekkie uniesienie.</p></Card>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="cream" eyebrow="pricingcard" title="Jasna sekcja „krem”" lead="Przełamanie rytmu. Wyróżnienie „najczęściej wybierany” to tylko podgląd – na prawdziwej stronie włączamy je dopiero wtedy, gdy to prawda.">
+    <div class="grid gap-8 pt-3 md:grid-cols-3">
+      <PricingCard client:visible name="Pakiet A" price="000 zł" note="przykład" features={["Cecha pierwsza", "Cecha druga"]} cta={{ label: "Przycisk", href: "#" }} index={0} />
+      <PricingCard client:visible name="Pakiet B" price="000 zł" note="przykład" features={["Cecha pierwsza", "Cecha druga", "Cecha trzecia"]} cta={{ label: "Przycisk", href: "#" }} featured index={1} />
+      <PricingCard client:visible name="Pakiet C" price="000 zł" note="przykład" features={["Cecha pierwsza", "Cecha druga"]} cta={{ label: "Przycisk", href: "#" }} index={2} />
+    </div>
+    <div class="mt-10 max-w-3xl"><Faq client:visible tone="cream" items={faq} defaultOpen={null} /></div>
+  </Section>
+
+  <Section eyebrow="faq + opinie" title="FAQ i Testimonial">
+    <div class="grid gap-8 lg:grid-cols-2">
+      <Faq client:visible items={faq} />
+      <div class="space-y-4">
+        <Testimonial demo quote="Tutaj będzie prawdziwa opinia klienta." author="Imię Nazwisko" role="firma" source="np. wizytówka Google" />
+        <p class="text-sm text-muted-foreground">Bez prop <code>source</code> (i bez <code>demo</code>) komponent w ogóle się nie renderuje. Na stronie głównej dodatkowo pilnuje go flaga <code>SITE.showTestimonials</code>.</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="ruch" tone="surface" eyebrow="ruch" title="Animacje (transform + opacity)" lead="Wszystko respektuje prefers-reduced-motion – wtedy zostaje sam fade. Zero skoków layoutu.">
+    <div class="grid gap-10 lg:grid-cols-2">
+      <div><h3 class="mb-3 font-mono text-sm text-terminal-green">&gt; wpisywanie nagłówka</h3><TypingDemo client:visible /></div>
+      <div><h3 class="mb-3 font-mono text-sm text-terminal-green">&gt; licznik w widoku</h3><CounterDemo client:visible /></div>
+      <div><h3 class="mb-3 font-mono text-sm text-terminal-green">&gt; wejście sekcji + stagger</h3>
+        <div class="grid grid-cols-3 gap-3">{[0, 1, 2, 3, 4, 5].map((i) => <div data-reveal style={`--i:${i}`} class="h-16 rounded-md bg-primary/25"></div>)}</div></div>
+      <div><h3 class="mb-3 font-mono text-sm text-terminal-green">&gt; kursor-filiżanka (desktop)</h3><CupCursorToggle /><p class="mt-2 text-sm text-muted-foreground">Wyłączenie globalne: <code>cupCursor: false</code> w <code>src/data/site.ts</code>.</p></div>
+      <div><h3 class="mb-3 font-mono text-sm text-terminal-green">&gt; View Transitions</h3>
+        <p class="text-sm text-muted-foreground">Logo i nagłówek strony przechodzą płynnie między podstronami. Kliknij:</p>
+        <div class="mt-3 flex gap-3"><Button href="/" variant="secondary">Strona główna</Button><Button href="/portfolio" variant="secondary">Portfolio</Button></div></div>
+      <div><h3 class="mb-3 font-mono text-sm text-terminal-green">&gt; StickyCTA</h3><p class="text-sm text-muted-foreground">Na telefonie (&lt; 768 px) po przewinięciu pojawia się dolny pasek „Darmowy szkic” + „Zadzwoń” (bez numeru telefonu: „Napisz”).</p></div>
+    </div>
+  </Section>
+</Base>

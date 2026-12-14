@@ -1,0 +1,28 @@
+---
+// Animacja 3D (wyspa ładowana leniwie): React + three.js dopiero po pierwszej interakcji
+// albo po `delay` ms od załadowania strony – hero pokazuje się od razu, bez blokowania.
+interface Props { delay?: number; class?: string }
+const { delay = 8000, class: cls = "" } = Astro.props;
+---
+<div data-scene data-delay={delay} class:list={["w-full h-full min-h-[300px]", cls]} role="img" aria-label="Obracający się szkielet 3D – dekoracja"></div>
+<script>
+  function init() {
+    document.querySelectorAll<HTMLElement>("[data-scene]:not([data-started])").forEach((scene) => {
+      const delay = Number(scene.dataset.delay ?? 8000);
+      const events = ["pointerdown", "keydown", "scroll", "mousemove"];
+      let timer: ReturnType<typeof setTimeout>;
+      const start = () => {
+        events.forEach((e) => window.removeEventListener(e, start));
+        clearTimeout(timer);
+        if (scene.dataset.started) return;
+        scene.dataset.started = "1";
+        import("../scripts/mountScene").then((m) => m.mountScene(scene));
+      };
+      events.forEach((e) => window.addEventListener(e, start, { once: true, passive: true }));
+      const arm = () => { timer = setTimeout(start, delay); };
+      if (document.readyState === "complete") arm();
+      else window.addEventListener("load", arm, { once: true });
+    });
+  }
+  document.addEventListener("astro:page-load", init);
+</script>

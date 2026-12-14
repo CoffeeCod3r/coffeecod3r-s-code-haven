@@ -10,7 +10,7 @@ const links = [
 ---
 <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-background/60 border-b border-border/30" aria-label="Menu główne">
   <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
-    <a href="/" class="font-mono text-lg font-bold text-foreground hover:text-primary transition-colors">☕ CoffeeCod3r</a>
+    <a href="/" class="site-logo font-mono text-lg font-bold text-foreground hover:text-primary transition-colors">☕ CoffeeCod3r</a>
     <div class="hidden lg:flex items-center gap-8">
       {links.map((l) => (
         <a href={l.href} class:list={["nav-link font-mono text-sm transition-colors hover:text-primary", l.match(path) ? "active text-primary" : "text-muted-foreground"]} aria-current={l.match(path) ? "page" : undefined}>{l.label}</a>

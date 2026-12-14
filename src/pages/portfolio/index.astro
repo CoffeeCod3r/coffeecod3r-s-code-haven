@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import Scene3D from "../../components/Scene3D.astro";
 import { SITE, yearsCoding } from "../../data/site";
 
 const stats = [
@@ -29,7 +30,7 @@ const ticker = "WEB DEV · MOBILE APPS · REACT · NODE.JS · INF.03 ✓ · INF.
         </div>
       </div>
       <div class="flex-1 lg:w-[40%] w-full h-[300px] lg:h-[500px] fade-in" style="animation-delay:.3s">
-        <div id="scene" class="w-full h-full min-h-[300px]" aria-hidden="true"></div>
+        <Scene3D delay={10000} />
       </div>
     </div>
   </section>
@@ -83,24 +84,6 @@ const ticker = "WEB DEV · MOBILE APPS · REACT · NODE.JS · INF.03 ✓ · INF.
       }
     });
     counters.forEach((c) => io.observe(c));
-
-    // Animacja 3D: dopiero po załadowaniu strony + chwili spokoju lub po pierwszej interakcji.
-    const scene = document.getElementById("scene");
-    if (scene && !scene.dataset.started) {
-      const events = ["pointerdown", "keydown", "scroll", "mousemove"];
-      let timer: ReturnType<typeof setTimeout>;
-      const start = () => {
-        events.forEach((e) => window.removeEventListener(e, start));
-        clearTimeout(timer);
-        if (scene.dataset.started) return;
-        scene.dataset.started = "1";
-        import("../../scripts/mountScene").then((m) => m.mountScene(scene));
-      };
-      events.forEach((e) => window.addEventListener(e, start, { once: true, passive: true }));
-      const arm = () => { timer = setTimeout(start, 10000); };
-      if (document.readyState === "complete") arm();
-      else window.addEventListener("load", arm, { once: true });
-    }
   }
   document.addEventListener("astro:page-load", init);
 </script>

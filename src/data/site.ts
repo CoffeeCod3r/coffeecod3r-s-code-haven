@@ -7,6 +7,8 @@ export const SITE = {
   phone: "", // uzupełnij, gdy będzie – wtedy pojawi się w stopce i na /kontakt
   github: "https://github.com/coffeecod3r",
   linkedin: "https://linkedin.com/in/coffeecod3r",
+  cupCursor: true, // kursor-filiżanka na desktopie – false wyłącza go całkowicie
+  showTestimonials: false, // pokaż opinie dopiero, gdy będą prawdziwe (ze źródłem)
   reply: "do 24 h w dni robocze",
 };
 

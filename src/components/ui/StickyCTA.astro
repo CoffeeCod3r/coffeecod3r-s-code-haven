@@ -1,0 +1,30 @@
+---
+import { Button } from "./Button";
+interface Props { phone?: string; email: string; quoteHref?: string }
+const { phone, email, quoteHref = "/kontakt?temat=szkic" } = Astro.props;
+// Bez numeru telefonu drugi przycisk to „Napisz” (mailto).
+const call = phone ? { label: "Zadzwoń", href: `tel:${phone.replace(/\s/g, "")}` } : { label: "Napisz", href: `mailto:${email}` };
+---
+<div id="sticky-cta" role="region" aria-label="Szybki kontakt" aria-hidden="true" inert
+  class="fixed inset-x-0 bottom-0 z-40 translate-y-full border-t border-border bg-background px-4 pt-3 opacity-0 invisible transition-[transform,opacity] duration-300 ease-out md:hidden motion-reduce:translate-y-0 motion-reduce:transition-opacity"
+  style="padding-bottom:max(0.75rem, env(safe-area-inset-bottom)); pointer-events:none" transition:persist>
+  <div class="grid grid-cols-[1.4fr_1fr] gap-3">
+    <Button href={quoteHref}>Darmowy szkic</Button>
+    <Button href={call.href} variant="secondary">{call.label}</Button>
+  </div>
+</div>
+<script>
+  const bar = document.getElementById("sticky-cta");
+  const update = () => {
+    const show = window.scrollY > 320;
+    if (!bar) return;
+    bar.classList.toggle("translate-y-full", !show);
+    bar.classList.toggle("opacity-0", !show);
+    bar.classList.toggle("invisible", !show);
+    bar.style.pointerEvents = show ? "auto" : "none";
+    bar.setAttribute("aria-hidden", String(!show));
+    bar.toggleAttribute("inert", !show);
+  };
+  window.addEventListener("scroll", update, { passive: true });
+  document.addEventListener("astro:page-load", update);
+</script>

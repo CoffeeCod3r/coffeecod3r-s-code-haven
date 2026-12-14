@@ -1,0 +1,77 @@
+/*
+  Design tokens – espresso + karmel + terminal.
+  Kolory jako trójki HSL (dla Tailwinda: hsl(var(--x) / alpha)).
+  Kontrast WCAG AA (min. 4.5:1 tekst, 3:1 duży tekst/UI) sprawdzony w src/styles/contrast.ts i pokazany na /design.
+
+  espresso  #14110f  hsl(24 14% 7%)    tło
+  surface   #1d1916  hsl(26 14% 10%)   powierzchnia 1
+  surface-2 #262019  hsl(32 21% 12%)   powierzchnia 2 (karty)
+  karmel    #c8773a  hsl(26 56% 51%)   akcent
+  karmel-h  #e08a45  hsl(27 71% 57%)   akcent hover
+  krem      #f3e9dc  hsl(34 49% 91%)   tekst / jasna sekcja
+  muted     #a89a8a  hsl(32 15% 60%)   tekst przygaszony
+  terminal  #7bd88f  hsl(133 54% 66%)  detale terminala
+*/
+:root {
+  --background: 24 14% 7%;
+  --foreground: 34 49% 91%;
+  --surface: 26 14% 10%;
+  --surface-2: 32 21% 12%;
+  --card: 32 21% 12%;
+  --card-foreground: 34 49% 91%;
+  --popover: 26 14% 10%;
+  --popover-foreground: 34 49% 91%;
+  --primary: 26 56% 51%;
+  --primary-hover: 27 71% 57%;
+  --primary-foreground: 24 14% 7%;
+  --secondary: 26 14% 10%;
+  --secondary-foreground: 34 49% 91%;
+  --muted: 26 14% 10%;
+  --muted-foreground: 32 15% 60%;
+  --accent: 26 56% 51%;
+  --accent-foreground: 24 14% 7%;
+  --terminal-green: 133 54% 66%;
+  --destructive: 0 84% 68%;
+  --destructive-foreground: 24 14% 7%;
+  --border: 27 18% 19%;
+  --input: 27 18% 19%;
+  --ring: 27 71% 57%;
+
+  /* Jasna sekcja „krem” (pakiety, przełamanie rytmu) */
+  --cream: 34 49% 91%;          /* tło sekcji #f3e9dc */
+  --paper: 37 62% 96%;          /* karty na kremie #fbf6ee */
+  --ink: 24 14% 7%;             /* tekst na kremie #14110f */
+  --ink-muted: 31 15% 32%;      /* tekst przygaszony na kremie #5e5245 */
+  --ink-accent: 26 79% 30%;     /* akcent tekstowy na kremie #8a4510 */
+
+  /* Skala: zaokrąglenia 12–20 px */
+  --radius: 1rem;               /* 16 px = rounded-lg */
+  --radius-sm: 0.75rem;         /* 12 px */
+  --radius-xl: 1.25rem;         /* 20 px */
+
+  /* Odstępy co 8 px */
+  --space-1: 0.5rem; --space-2: 1rem; --space-3: 1.5rem; --space-4: 2rem;
+  --space-5: 2.5rem; --space-6: 3rem; --space-8: 4rem; --space-10: 5rem; --space-12: 6rem;
+  --section-y: clamp(4rem, 3rem + 5vw, 7.5rem);
+  --gutter: 1.5rem;
+
+  /* Płynna typografia (clamp), skala ~1.2–1.25 */
+  --step--1: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.5vw, 1.4rem);
+  --step-2: clamp(1.45rem, 1.25rem + 1vw, 1.9rem);
+  --step-3: clamp(1.8rem, 1.45rem + 1.7vw, 2.6rem);
+  --step-4: clamp(2.2rem, 1.6rem + 3vw, 3.6rem);
+  --step-5: clamp(2.6rem, 1.6rem + 5vw, 5rem);
+
+  /* Ciepłe cienie */
+  --shadow-sm: 0 1px 2px hsl(24 30% 3% / 0.4), 0 2px 8px hsl(26 40% 8% / 0.25);
+  --shadow-md: 0 4px 12px hsl(24 30% 3% / 0.4), 0 12px 32px hsl(26 56% 20% / 0.18);
+  --shadow-lg: 0 8px 24px hsl(24 30% 3% / 0.5), 0 24px 56px hsl(26 56% 30% / 0.22);
+  --glow: 0 0 0 1px hsl(27 71% 57% / 0.5), 0 8px 28px hsl(26 56% 51% / 0.45);
+  --shadow-cream: 0 2px 6px hsl(26 40% 30% / 0.12), 0 12px 32px hsl(26 40% 30% / 0.14);
+
+  /* Ruch */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-reveal: 520ms;
+}

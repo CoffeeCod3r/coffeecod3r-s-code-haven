@@ -2,32 +2,23 @@
 import { ClientRouter } from "astro:transitions";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import CustomCursor from "../components/CustomCursor";
-import "../index.css";
-import dmSansUrl from "@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff2?url";
-import dmSerifUrl from "@fontsource/dm-serif-display/files/dm-serif-display-latin-400-normal.woff2?url";
-import monoUrl from "@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2?url";
-import "@fontsource/dm-sans/latin-400.css";
-import "@fontsource/dm-sans/latin-ext-400.css";
-import "@fontsource/dm-sans/latin-600.css";
-import "@fontsource/dm-sans/latin-ext-600.css";
-import "@fontsource/dm-sans/latin-700.css";
-import "@fontsource/dm-sans/latin-ext-700.css";
-import "@fontsource/jetbrains-mono/latin-400.css";
-import "@fontsource/jetbrains-mono/latin-ext-400.css";
-import "@fontsource/jetbrains-mono/latin-600.css";
-import "@fontsource/jetbrains-mono/latin-ext-600.css";
-import "@fontsource/dm-serif-display/latin-400.css";
-import "@fontsource/dm-serif-display/latin-ext-400.css";
-import "@fontsource/dm-serif-display/latin-400-italic.css";
-import "@fontsource/dm-serif-display/latin-ext-400-italic.css";
+import CupCursor from "../components/ui/CupCursor.astro";
+import StickyCTA from "../components/ui/StickyCTA.astro";
+import { SITE } from "../data/site";
+import "../styles/tokens.css";
+import "../styles/fonts.css";
+import "../styles/global.css";
+import interUrl from "../assets/fonts/inter-400.woff2?url";
+import frauncesUrl from "../assets/fonts/fraunces-600.woff2?url";
 
 interface Props {
   title: string;
   description: string;
   lang?: string;
+  noindex?: boolean;
+  stickyCta?: boolean;
 }
-const { title, description, lang = "pl" } = Astro.props;
+const { title, description, lang = "pl", noindex = false, stickyCta = true } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
@@ -38,10 +29,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="CoffeeCod3r" />
-    <meta name="theme-color" content="#0d0d0d" />
-    <link rel="preload" as="font" type="font/woff2" href={dmSansUrl} crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href={dmSerifUrl} crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href={monoUrl} crossorigin />
+    <meta name="theme-color" content="#14110f" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="preload" as="font" type="font/woff2" href={interUrl} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={frauncesUrl} crossorigin />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/png" href="/coffee-favicon.png" />
     <meta property="og:title" content={title} />
@@ -50,6 +41,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={lang === "pl" ? "pl_PL" : "en_US"} />
     <meta name="twitter:card" content="summary" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
     <ClientRouter />
     <script is:inline>
       // Stare adresy z # (np. /#/about) -> nowe adresy
@@ -62,17 +54,26 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <div class="grain">
-      <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
-        <div class="absolute -top-32 -left-32 w-[500px] h-[500px] rounded-full bg-primary/5 blur-[120px]"></div>
-        <div class="absolute -bottom-32 -right-32 w-[400px] h-[400px] rounded-full bg-terminal-green/5 blur-[120px]"></div>
-        <div class="absolute top-1/2 right-0 w-[300px] h-[300px] rounded-full bg-primary/3 blur-[100px]"></div>
-      </div>
-      <CustomCursor client:media="(min-width: 768px)" transition:persist />
+      <div class="ambient" aria-hidden="true"></div>
+      {SITE.cupCursor && <CupCursor />}
       <Header />
-      <main class="relative z-10 min-h-screen" transition:animate="fade">
+      <main class="relative z-10 min-h-screen">
         <slot />
       </main>
       <Footer />
+      {stickyCta && <StickyCTA phone={SITE.phone} email={SITE.email} />}
     </div>
+    <script>
+      // Wejście sekcji przy przewijaniu (IntersectionObserver); bez JS wszystko jest widoczne.
+      function reveal() {
+        const els = document.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-visible)");
+        if (!("IntersectionObserver" in window)) { els.forEach((e) => e.classList.add("is-visible")); return; }
+        const io = new IntersectionObserver((entries) => {
+          for (const en of entries) if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); }
+        }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+        els.forEach((e) => io.observe(e));
+      }
+      document.addEventListener("astro:page-load", reveal);
+    </script>
   </body>
 </html>
