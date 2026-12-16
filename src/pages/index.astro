@@ -1,92 +1,149 @@
 ---
 import Base from "../layouts/Base.astro";
 import Scene3D from "../components/Scene3D.astro";
-import { Button, Badge, Card, Section, PricingCard, Faq, Testimonial, TerminalBadge, TypedHeading } from "../components/ui";
+import PromoBanner from "../components/home/PromoBanner.astro";
+import DemoCarousel from "../components/home/DemoCarousel.astro";
+import Process from "../components/home/Process.astro";
+import ContactForm from "../components/home/ContactForm";
+import { Button, Badge, Card, Section, PricingCard, Faq, TerminalBadge, TypedHeading } from "../components/ui";
 import { SITE } from "../data/site";
-
-const quote = "/kontakt?temat=szkic";
-const plans = [
-  { name: "Start", price: "od 390 zł", description: "Profil Google + menu QR. Klienci Cię znajdą, a menu zeskanują telefonem.", features: ["Profil firmy w Google", "Menu QR do zeskanowania telefonem", "Stały termin", "2 rundy poprawek"] },
-  { name: "Wizytówka", price: "od 800 zł", description: "Jedna szybka strona z ofertą, mapą i kontaktem. Widoczna w Google.", features: ["Szybka strona, którą widzi Google", "Oferta, mapa i kontakt", "Domena na Ciebie", "2 rundy poprawek"] },
-  { name: "Firma", price: "od 1500 zł", description: "3–5 podstron: oferta, o nas, cennik, kontakt. Dla firm, które chcą więcej.", features: ["3–5 podstron", "Rozbudowana oferta i cennik", "Domena na Ciebie", "2 rundy poprawek"] },
-];
-const promises = [
-  "Zaliczka 50%, reszta po odbiorze",
-  "Domena zawsze na Ciebie – nie stracisz jej",
-  "Stały termin ustalony na początku",
-  "2 rundy poprawek w cenie",
-  "Faktura przez Useme",
-  `Odpowiedź ${SITE.reply}`,
-];
-const faq = [
-  { q: "Ile to kosztuje i czy są ukryte koszty?", a: "Ceny zaczynają się od 390 zł (Start), 800 zł (Wizytówka) i 1500 zł (Firma). Dokładną kwotę dostajesz przed startem prac – bez ukrytych kosztów. Opieka nad stroną to opcja od 79 zł miesięcznie." },
-  { q: "Na kogo jest zarejestrowana domena?", a: "Zawsze na Ciebie. Domena jest Twoja, więc nie stracisz jej, nawet gdybyśmy przestali współpracować." },
-  { q: "Czy dotrzymasz terminu?", a: "Stały termin ustalamy na początku i trzymam się go. Zaliczka to 50%, reszta po odbiorze." },
-  { q: "Co jeśli coś mi się nie spodoba?", a: "W cenie masz 2 rundy poprawek. Najpierw możesz zobaczyć darmowy szkic." },
-  { q: "Jak się rozliczamy?", a: "Fakturą przez Useme. Zaliczka 50% na start, reszta po odbiorze." },
-  { q: "Jak szybko odpiszesz?", a: `Odpowiadam ${SITE.reply}.` },
-];
+import { trust, problems, packages, included, showcase, about, faq } from "../data/home";
 ---
-<Base title="Strony internetowe i menu QR dla firm z Opola | CoffeeCod3r" description="Szybkie strony-wizytówki, menu QR i proste automatyzacje dla firm z Opola i okolic. Stały termin, domena na Ciebie, darmowy szkic.">
-  <section class="relative flex min-h-[88vh] items-center px-6 pb-16 pt-28">
-    <div class="container-grid grid-12 items-center gap-y-10 p-0">
+<Base
+  title="Strony internetowe i systemy dla firm z Opola | CoffeeCod3r"
+  description="Szybkie strony, menu QR i systemy, które pracują za Ciebie. Domena zawsze na Ciebie, stały termin w umowie. Darmowy szkic w 48 h. Opole i okolice."
+  ctaHref="#formularz"
+>
+  <!-- 1. Hero -->
+  <section class="relative px-6 pb-12 pt-28 lg:pb-20 lg:pt-32">
+    <div class="container-grid grid-12 items-center gap-y-8 p-0">
       <div class="col-span-4 md:col-span-8 lg:col-span-7">
         <TerminalBadge text="hello_firmo.js" />
-        <TypedHeading text="Strona, która przyprowadza klientów. Z Opola." highlight="przyprowadza klientów" className="mt-6 text-step-5" />
-        <p class="mt-6 max-w-xl text-step-1 text-muted-foreground fade-up" style="animation-delay:.4s">
-          Robię szybkie strony, menu QR i proste automatyzacje dla barberów, salonów, gastronomii, warsztatów i kancelarii. Kawa + kod, stały termin i zero ukrytych kosztów.
+        <TypedHeading
+          text="Strony i automatyzacje dla firm z Opola. Więcej klientów z Google, mniej pracy w Excelu."
+          highlight="Więcej klientów z Google"
+          className="mt-6 text-step-4"
+          speed={14}
+        />
+        <p class="mt-6 max-w-xl text-step-1 text-muted-foreground fade-up" style="animation-delay:.3s">
+          Robię szybkie strony, menu QR i systemy, które pracują za Ciebie. Domena zawsze na Ciebie, stały termin w umowie.
         </p>
-        <div class="mt-8 flex flex-wrap gap-4 fade-up" style="animation-delay:.55s">
-          <Button href={quote} size="lg">Darmowy szkic →</Button>
-          <Button href="#oferta" variant="secondary" size="lg">Zobacz ofertę</Button>
+        <div class="mt-8 flex flex-wrap gap-4 fade-up" style="animation-delay:.45s">
+          <Button href="#formularz" size="lg">Zamów darmowy szkic</Button>
+          <Button href="#pakiety" variant="secondary" size="lg">Zobacz pakiety</Button>
         </div>
       </div>
-      <div class="col-span-4 h-[280px] md:col-span-8 lg:col-span-5 lg:h-[460px]">
+      <div class="col-span-4 h-[220px] md:col-span-8 md:h-[300px] lg:col-span-5 lg:h-[440px]">
         <Scene3D delay={10000} />
       </div>
     </div>
   </section>
 
-  <Section id="oferta" tone="cream" eyebrow="oferta" title="Wybierz pakiet. Cenę znasz z góry." lead="Ceny „od” – dokładną kwotę dostajesz po krótkiej rozmowie, zanim cokolwiek zacznę.">
-    <div class="grid gap-8 md:grid-cols-3">
-      {plans.map((p, i) => (
-        <PricingCard client:visible name={p.name} price={p.price} description={p.description} features={p.features} cta={{ label: "Zapytaj o szkic", href: quote }} index={i} />
+  <!-- 2. Pasek zaufania -->
+  <section aria-label="Dlaczego mi zaufać" class="border-y border-border/60 bg-surface px-6 py-5">
+    <ul class="container-grid flex flex-wrap items-center justify-center gap-x-8 gap-y-3 p-0 font-mono text-sm text-muted-foreground">
+      {trust.map((t) => <li class="whitespace-nowrap"><span class="text-terminal-green">✓</span> {t.replace(" ✓", "")}</li>)}
+    </ul>
+  </section>
+
+  <!-- 3. Problem → rozwiązanie -->
+  <Section eyebrow="znasz to?" title="Trzy problemy, które rozwiązuję">
+    <div class="grid gap-6 md:grid-cols-3">
+      {problems.map((p, i) => (
+        <Card index={i} hoverable class="flex flex-col">
+          <h3 class="text-step-1">{p.problem}</h3>
+          <p class="mt-3 flex-1 text-muted-foreground">{p.solution}</p>
+          <a href={p.link.href} class="mt-5 inline-flex min-h-[44px] items-center font-mono text-sm text-primary underline-offset-4 hover:text-primary-hover hover:underline">{p.link.label} →</a>
+        </Card>
       ))}
-    </div>
-    <div class="mt-10 grid gap-6 md:grid-cols-2">
-      <Card tone="paper" index={3}>
-        <h3 class="text-step-2">Systemy i automatyzacje</h3>
-        <p class="mt-2 text-ink-muted">Rezerwacje, formularze, powiadomienia, proste aplikacje. <strong class="text-ink">Wycena po rozmowie.</strong></p>
-      </Card>
-      <Card tone="paper" index={4}>
-        <h3 class="text-step-2">Opieka od 79 zł/mies.</h3>
-        <p class="mt-2 text-ink-muted">Aktualizacje, drobne zmiany i kopie zapasowe. Ty prowadzisz firmę.</p>
-      </Card>
     </div>
   </Section>
 
-  <Section eyebrow="gwarancje" title="Zero niespodzianek">
-    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {promises.map((t, i) => (
-        <li data-reveal style={`--i:${i}`} class="rounded-lg border border-border bg-surface p-5 font-mono text-sm"><span class="text-terminal-green">✓</span> {t}</li>
+  <!-- 4. Baner promocyjny -->
+  <PromoBanner />
+
+  <!-- 5. Pakiety -->
+  <Section id="pakiety" tone="cream" eyebrow="pakiety" title="Wybierz pakiet. Cenę znasz z góry." lead="Ceny „od”. Dokładną kwotę podaję po rozmowie, zanim cokolwiek zacznę.">
+    <div class="grid gap-8 pt-3 md:grid-cols-6">
+      {packages.map((p, i) => (
+        <div class={i < 3 ? "md:col-span-2" : "md:col-span-3"}>
+          <PricingCard client:visible id={p.id} name={p.name} price={p.price} note={p.note} description={p.description} features={p.features} featured={p.featured} badge="Polecany" cta={{ label: p.key === "systemy" ? "Poproś o wycenę" : "Zamów darmowy szkic", href: "#formularz", package: p.key }} index={i} />
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <!-- 6. Zawsze w cenie -->
+  <Section eyebrow="zawsze w cenie" title="Bez niespodzianek">
+    <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {included.map((it, i) => (
+        <li data-reveal style={`--i:${i}`} class="rounded-lg border border-border bg-surface p-5">
+          <p class="font-mono text-sm text-foreground"><span class="text-terminal-green">✓</span> {it.title}</p>
+          <p class="mt-2 text-sm text-muted-foreground">{it.text}</p>
+        </li>
       ))}
     </ul>
   </Section>
 
-  <Section id="realizacje" tone="surface" eyebrow="realizacje" title="Realizacje" lead="Strony dla pierwszych klientów jeszcze powstają, więc nie pokażę Ci cudzych logo ani opinii. Zobacz za to działające projekty demonstracyjne, które zrobiłem sam.">
-    <Button href="/portfolio/projekty" variant="secondary">Zobacz projekty demonstracyjne →</Button>
-    {SITE.showTestimonials && <Testimonial quote="" author="" />}
+  <!-- 7. Realizacje -->
+  <Section id="realizacje" tone="surface" eyebrow="realizacje" title="Co potrafię zbudować" lead="To projekty demonstracyjne. Pokazuję, jak wyglądają moje systemy i strony, zanim zaczniemy pracę nad Twoją.">
+    <div class="grid gap-6 lg:grid-cols-2">
+      {showcase.map((s, i) => (
+        <Card index={i} class="flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-step-2">{s.title}</h3>
+            <Badge tone="green">projekt demonstracyjny</Badge>
+          </div>
+          <dl class="mt-4 space-y-3 text-sm">
+            <div><dt class="font-mono text-xs uppercase text-muted-foreground">Problem</dt><dd class="mt-1">{s.problem}</dd></div>
+            <div><dt class="font-mono text-xs uppercase text-muted-foreground">Co zbudowałem</dt><dd class="mt-1">{s.built}</dd></div>
+            <div><dt class="font-mono text-xs uppercase text-primary">Co to daje</dt><dd class="mt-1">{s.benefit}</dd></div>
+          </dl>
+          <div class="mt-6 flex-1"></div>
+          <Button href={s.demo} variant="secondary" target="_blank" rel="noopener noreferrer">Zobacz demo →</Button>
+        </Card>
+      ))}
+    </div>
+    <Card index={2} class="mt-6">
+      <h3 class="text-step-2">Strony dla Twojej branży</h3>
+      <p class="mb-6 mt-2 text-muted-foreground">Tak mogą wyglądać strony dla barbera, salonu beauty, restauracji i warsztatu. To makiety, a nie prawdziwi klienci.</p>
+      <DemoCarousel />
+    </Card>
   </Section>
 
+  <!-- 8. Jak pracuję -->
+  <Section eyebrow="jak pracuję" title="4 kroki od rozmowy do strony">
+    <Process />
+  </Section>
+
+  <!-- 9. O mnie -->
+  <Section tone="surface" eyebrow="o mnie" title="Cześć, jestem Michał">
+    <div class="grid items-center gap-8 md:grid-cols-[auto_1fr]">
+      <div data-reveal class="flex h-36 w-36 items-center justify-center rounded-full border-2 border-primary bg-surface-2 text-6xl shadow-warm-md" role="img" aria-label="Awatar: filiżanka kawy">☕</div>
+      <div data-reveal style="--i:1" class="max-w-2xl space-y-3 text-step-0">
+        {about.map((t) => <p>{t}</p>)}
+        <Button href="/portfolio" variant="secondary" class="mt-2">Zobacz portfolio (EN) →</Button>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 10. FAQ -->
   <Section id="faq" eyebrow="faq" title="Najczęstsze pytania">
     <div class="max-w-3xl"><Faq client:visible items={faq} /></div>
   </Section>
 
-  <Section tone="surface">
-    <div class="mx-auto max-w-2xl text-center">
-      <h2 data-reveal class="text-step-3">Zacznijmy od darmowego szkicu</h2>
-      <p data-reveal style="--i:1" class="mt-4 text-muted-foreground">Opisz firmę w kilku zdaniach. Odpowiem {SITE.reply}.</p>
-      <div data-reveal style="--i:2" class="mt-8"><Button href={quote} size="lg">Darmowy szkic →</Button></div>
+  <!-- 11. Końcowe CTA + formularz -->
+  <Section id="formularz" tone="surface" eyebrow="darmowy szkic" title="Zacznijmy od szkicu. Zero ryzyka.">
+    <div class="grid gap-10 lg:grid-cols-2">
+      <div class="space-y-4 text-muted-foreground">
+        <p class="text-step-1 text-foreground">Opisz firmę w kilku zdaniach. Odpowiem {SITE.reply}.</p>
+        <p>Szkic dostajesz w 48 h od rozmowy. Płacisz dopiero, gdy zdecydujesz się iść dalej.</p>
+        <ul class="space-y-1 font-mono text-sm">
+          <li>✉ <a class="underline underline-offset-4 hover:text-primary" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+          {SITE.phone && <li>☎ <a class="underline underline-offset-4 hover:text-primary" href={`tel:${SITE.phone.replace(/\s/g, "")}`}>{SITE.phone}</a></li>}
+        </ul>
+      </div>
+      <div data-reveal class="rounded-xl border border-border bg-surface-2 p-6 shadow-warm-md lg:p-8"><ContactForm client:visible /></div>
     </div>
   </Section>
 </Base>

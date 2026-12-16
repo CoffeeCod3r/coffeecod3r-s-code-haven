@@ -17,8 +17,9 @@ interface Props {
   lang?: string;
   noindex?: boolean;
   stickyCta?: boolean;
+  ctaHref?: string;
 }
-const { title, description, lang = "pl", noindex = false, stickyCta = true } = Astro.props;
+const { title, description, lang = "pl", noindex = false, stickyCta = true, ctaHref } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
@@ -61,7 +62,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         <slot />
       </main>
       <Footer />
-      {stickyCta && <StickyCTA phone={SITE.phone} email={SITE.email} />}
+      {stickyCta && <StickyCTA phone={SITE.phone} email={SITE.email} quoteHref={ctaHref} />}
     </div>
     <script>
       // Wejście sekcji przy przewijaniu (IntersectionObserver); bez JS wszystko jest widoczne.

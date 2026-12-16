@@ -2,13 +2,13 @@
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const links = [
   { href: "/", label: "Strona główna", match: (p: string) => p === "/" },
-  { href: "/#oferta", label: "Oferta", match: () => false },
+  { href: "/#pakiety", label: "Oferta", match: () => false },
   { href: "/#realizacje", label: "Realizacje", match: () => false },
   { href: "/portfolio", label: "Portfolio", match: (p: string) => p.startsWith("/portfolio") },
   { href: "/kontakt", label: "Kontakt", match: (p: string) => p === "/kontakt" },
 ];
 ---
-<nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-background/60 border-b border-border/30" aria-label="Menu główne">
+<nav class="fixed top-0 left-0 right-0 z-50 bg-background/90 border-b border-border/30" aria-label="Menu główne">
   <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
     <a href="/" class="site-logo font-mono text-lg font-bold text-foreground hover:text-primary transition-colors">☕ CoffeeCod3r</a>
     <div class="hidden lg:flex items-center gap-8">

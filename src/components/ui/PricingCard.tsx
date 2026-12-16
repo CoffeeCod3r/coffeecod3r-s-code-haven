@@ -10,15 +10,18 @@ type Props = {
   note?: string;
   description?: ReactNode;
   features: string[];
-  cta?: { label: string; href: string };
+  cta?: { label: string; href: string; package?: string };
   featured?: boolean;
+  /** tekst wyróżnienia (domyślnie „Polecany”) */
+  badge?: string;
+  id?: string;
   index?: number;
 };
 
 const MAX_TILT = 3.5; // stopnie
 
 // Karta pakietu na jasnej sekcji „krem”. Tilt 3–4° tylko dla myszy (transform), wyłączony przy reduced motion.
-export function PricingCard({ name, price, note, description, features, cta, featured = false, index = 0 }: Props) {
+export function PricingCard({ name, price, note, description, features, cta, featured = false, badge = "Polecany", id, index = 0 }: Props) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const px = useMotionValue(0);
@@ -35,7 +38,7 @@ export function PricingCard({ name, price, note, description, features, cta, fea
   const reset = () => { px.set(0); py.set(0); };
 
   return (
-    <div data-reveal style={{ ["--i" as string]: index, perspective: 900 }} className="h-full">
+    <div id={id} data-reveal style={{ ["--i" as string]: index, perspective: 900 }} className="h-full scroll-mt-24">
       <motion.div
         ref={ref}
         onPointerMove={onMove}
@@ -48,7 +51,7 @@ export function PricingCard({ name, price, note, description, features, cta, fea
       >
         {featured && (
           <Badge tone="accent" className="absolute -top-3 left-6 !border-primary !bg-primary !text-primary-foreground">
-            Najczęściej wybierany
+            {badge}
           </Badge>
         )}
         <h3 className="text-step-2">{name}</h3>
@@ -67,7 +70,7 @@ export function PricingCard({ name, price, note, description, features, cta, fea
         </ul>
         {cta && (
           <div className="mt-8 pt-2 mt-auto">
-            <Button href={cta.href} variant={featured ? "primary" : "secondary"} className={cn("w-full", !featured && "!border-ink-accent !text-ink-accent")}>
+            <Button href={cta.href} data-package={cta.package} variant={featured ? "primary" : "secondary"} className={cn("w-full", !featured && "!border-ink-accent !text-ink-accent")}>
               {cta.label}
             </Button>
           </div>

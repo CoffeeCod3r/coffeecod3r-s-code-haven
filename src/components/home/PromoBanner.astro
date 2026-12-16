@@ -1,0 +1,36 @@
+---
+import { SITE } from "../../data/site";
+import { Button } from "../ui";
+const { promo } = SITE;
+const end = new Date(`${promo.endDate}T23:59:59`);
+const show = promo.enabled && end.getTime() > Date.now();
+const endLabel = end.toLocaleDateString("pl-PL", { day: "2-digit", month: "2-digit" });
+---
+{show && (
+  <section class="px-6 pb-4" aria-label={promo.title}>
+    <div data-promo data-end={`${promo.endDate}T23:59:59`} data-reveal class="container-grid flex flex-col gap-4 rounded-xl border border-primary/40 bg-surface-2 p-6 shadow-warm-md md:flex-row md:items-center md:justify-between lg:p-8">
+      <div>
+        <p class="font-mono text-sm text-terminal-green">&gt; promo.sh</p>
+        <h2 class="mt-1 text-step-2">{promo.title}</h2>
+        <p class="mt-2 text-muted-foreground">
+          Do {endLabel} biorę {promo.seats} nowych projektów.
+          <span data-promo-days class="ml-1 inline-block min-w-[9ch] font-mono text-foreground" aria-live="polite"></span>
+        </p>
+      </div>
+      <Button href="#formularz">Zamów darmowy szkic</Button>
+    </div>
+  </section>
+)}
+<script>
+  function tick() {
+    document.querySelectorAll<HTMLElement>("[data-promo]").forEach((el) => {
+      const end = new Date(el.dataset.end ?? "").getTime();
+      const left = end - Date.now();
+      if (!end || left <= 0) { el.closest("section")?.setAttribute("hidden", ""); return; }
+      const days = Math.ceil(left / 86400000);
+      const out = el.querySelector<HTMLElement>("[data-promo-days]");
+      if (out) out.textContent = days === 1 ? "Został 1 dzień." : `Zostało ${days} dni.`;
+    });
+  }
+  document.addEventListener("astro:page-load", tick);
+</script>
