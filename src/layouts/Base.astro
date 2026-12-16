@@ -22,10 +22,13 @@ interface Props {
   /** ścieżka obrazu Open Graph (domyślnie /og/default.png) */
   ogImage?: string;
   ogType?: "website" | "article";
+  /** "recruiter": minimalny nagłówek i stopka bez menu sprzedażowego (np. /dev) */
+  variant?: "sales" | "recruiter";
 }
-const { title, description, lang = "pl", noindex = false, stickyCta = true, ctaHref, ogImage = "/og/default.png", ogType = "website" } = Astro.props;
+const { title, description, lang = "pl", noindex = false, stickyCta = true, ctaHref, ogImage = "/og/default.png", ogType = "website", variant = "sales" } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogUrl = new URL(ogImage, Astro.site);
+const isRecruiter = variant === "recruiter";
 ---
 <!doctype html>
 <html lang={lang}>
@@ -70,13 +73,39 @@ const ogUrl = new URL(ogImage, Astro.site);
   <body>
     <div class="grain">
       <div class="ambient" aria-hidden="true"></div>
-      {SITE.cupCursor && <CupCursor />}
-      <Header />
+      {SITE.cupCursor && !isRecruiter && <CupCursor />}
+      {
+        isRecruiter ? (
+          <header class="relative z-10 border-b border-border/60">
+            <div class="mx-auto flex w-full max-w-4xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-4">
+              <span class="font-semibold text-foreground">Michał Stępczyński</span>
+              <nav aria-label="Kontakt" class="flex flex-wrap gap-x-5 gap-y-1 font-mono text-sm">
+                <a href="https://github.com/CoffeeCod3r" target="_blank" rel="noreferrer" class="text-muted-foreground transition-colors hover:text-primary">GitHub</a>
+                <a href="https://www.linkedin.com/in/michał-stępczyński-72886a359" target="_blank" rel="noreferrer" class="text-muted-foreground transition-colors hover:text-primary">LinkedIn</a>
+                <a href="mailto:michal.stepczynski2006@gmail.com" class="text-muted-foreground transition-colors hover:text-primary">michal.stepczynski2006@gmail.com</a>
+              </nav>
+            </div>
+          </header>
+        ) : (
+          <Header />
+        )
+      }
       <main class="relative z-10 min-h-screen">
         <slot />
       </main>
-      <Footer />
-      {stickyCta && <StickyCTA tel={contactLinks.tel} whatsapp={contactLinks.whatsapp} messenger={contactLinks.messenger} mail={contactLinks.mail} quoteHref={ctaHref} />}
+      {
+        isRecruiter ? (
+          <footer class="relative z-10 border-t border-border/60">
+            <div class="mx-auto flex w-full max-w-4xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-6 text-sm text-muted-foreground">
+              <span>© {new Date().getFullYear()} Michał Stępczyński</span>
+              <span>Junior Full-Stack Developer</span>
+            </div>
+          </footer>
+        ) : (
+          <Footer />
+        )
+      }
+      {!isRecruiter && stickyCta && <StickyCTA tel={contactLinks.tel} whatsapp={contactLinks.whatsapp} messenger={contactLinks.messenger} mail={contactLinks.mail} quoteHref={ctaHref} />}
     </div>
     <script>
       // Wejście sekcji przy przewijaniu (IntersectionObserver); bez JS wszystko jest widoczne.
