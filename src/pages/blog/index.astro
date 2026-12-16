@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import PageHeader from "../../components/seo/PageHeader.astro";
 import Breadcrumbs from "../../components/seo/Breadcrumbs.astro";
 import { Card, Badge, Section } from "../../components/ui";
 import { allPosts } from "../../lib/services";
@@ -8,7 +9,8 @@ const fmt = new Intl.DateTimeFormat("pl-PL", { dateStyle: "long" });
 ---
 <Base title="Blog: strony i automatyzacje bez żargonu | CoffeeCod3r" description="Praktyczne wpisy dla właścicieli małych firm: strona czy Facebook, ile kosztuje strona, jak uzupełnić profil w Google." ogImage="/og/blog.png" ctaHref="/kontakt?temat=szkic">
   <Breadcrumbs items={[{ name: "Strona główna", href: "/" }, { name: "Blog" }]} />
-  <Section eyebrow="blog" title="Blog" lead="Krótkie wpisy dla właścicieli firm. Bez żargonu.">
+  <PageHeader kicker="blog" title="Blog" lead="Krótkie wpisy dla właścicieli firm. Bez żargonu." />
+  <Section>
     {posts.length === 0 ? (
       <p class="text-muted-foreground">Pierwsze wpisy pojawią się wkrótce.</p>
     ) : (

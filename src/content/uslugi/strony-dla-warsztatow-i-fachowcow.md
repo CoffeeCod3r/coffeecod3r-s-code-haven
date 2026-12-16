@@ -27,7 +27,7 @@ package:
   note: "Dużo usług lub kilka oddziałów? Pakiet Firma (3–5 podstron) jest od 1500 zł."
 demo:
   kind: site
-  site: "Warsztat"
+  site: "Mechanik"
 faq:
   - q: "Czy mogę wpisać obszar, w którym działam?"
     a: "Tak. Piszę, w jakich miejscowościach i dzielnicach pracujesz. Dzięki temu klient od razu wie, czy do niego dojedziesz."

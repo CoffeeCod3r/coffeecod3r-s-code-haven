@@ -1,5 +1,6 @@
 ---
 import { SITE } from "../data/site";
+import { contactLinks } from "../lib/contact";
 import CupCursorToggle from "./ui/CupCursorToggle.astro";
 ---
 <footer class="relative z-10 pt-10 pb-28 md:pb-10 px-6 border-t border-border/20">
@@ -13,12 +14,22 @@ import CupCursorToggle from "./ui/CupCursorToggle.astro";
       <p><a class="hover:text-primary" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
       {SITE.phone && <p><a class="hover:text-primary" href={`tel:${SITE.phone.replace(/\s/g, "")}`}>{SITE.phone}</a></p>}
       <p>Odpowiedź {SITE.reply}</p>
+      <div class="flex flex-wrap gap-2 pt-2">
+        {contactLinks.tel && <a href={contactLinks.tel} class="inline-flex min-h-[44px] items-center rounded-md border border-primary px-4 text-sm text-primary hover:bg-primary/10">Zadzwoń</a>}
+        {contactLinks.whatsapp && <a href={contactLinks.whatsapp} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center rounded-md border border-primary px-4 text-sm text-primary hover:bg-primary/10">WhatsApp</a>}
+        {contactLinks.messenger && <a href={contactLinks.messenger} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center rounded-md border border-primary px-4 text-sm text-primary hover:bg-primary/10">Messenger</a>}
+        <a href="/kontakt" class="inline-flex min-h-[44px] items-center rounded-md border border-border px-4 text-sm text-foreground hover:border-primary">Napisz</a>
+      </div>
     </div>
     <div class="font-mono text-xs text-muted-foreground space-y-1">
       <p class="text-foreground text-sm">Info</p>
-      <p><a class="hover:text-primary" href="/polityka-prywatnosci">Polityka prywatności</a></p>
-      <p><a class="hover:text-primary" href="/portfolio">Portfolio (EN)</a></p>
-      <p><a class="hover:text-primary" href="/dev">Dla rekruterów / For recruiters</a></p>
+      <p><a class="inline-block py-2 hover:text-primary" href="/uslugi">Usługi</a></p>
+      <p><a class="inline-block py-2 hover:text-primary" href="/realizacje">Realizacje</a></p>
+      <p><a class="inline-block py-2 hover:text-primary" href="/darmowy-audyt">Darmowy audyt</a></p>
+      <p><a class="inline-block py-2 hover:text-primary" href="/blog">Blog</a></p>
+      <p><a class="inline-block py-2 hover:text-primary" href="/polityka-prywatnosci">Polityka prywatności</a></p>
+      <p><a class="inline-block py-2 hover:text-primary" href="/portfolio">Portfolio (EN)</a></p>
+      <p><a class="inline-block py-2 hover:text-primary" href="/dev">Dla rekruterów / For recruiters</a></p>
       <p>INF.03 ✓ · INF.04 ✓</p>
       {SITE.cupCursor && <p><CupCursorToggle /></p>}
     </div>

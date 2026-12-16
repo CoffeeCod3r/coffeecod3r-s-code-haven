@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/seo/PageHeader.astro";
+import Breadcrumbs from "../components/seo/Breadcrumbs.astro";
+import AuditForm from "../components/forms/AuditForm";
+import { Section } from "../components/ui";
+---
+<Base title="Darmowy audyt strony i wizytówki Google | CoffeeCod3r" description="W 48 h wyślę Ci krótki film lub PDF: 5 rzeczy do poprawy na stronie i w wizytówce Google. Za darmo, bez zobowiązań." stickyCta={false}>
+  <Breadcrumbs items={[{ name: "Strona główna", href: "/" }, { name: "Darmowy audyt" }]} />
+  <PageHeader kicker="darmowy audyt" title="Sprawdzę Twoją stronę i wizytówkę w Google" lead="W 48 h wyślę Ci krótki film lub PDF: 5 rzeczy do poprawy na stronie i w wizytówce Google." />
+  <Section>
+    <div class="grid gap-10 lg:grid-cols-[1fr_1.1fr]">
+      <ul class="space-y-3 text-muted-foreground">
+        <li class="flex gap-3"><span aria-hidden="true" class="font-mono text-terminal-green">✓</span><span>Za darmo i bez zobowiązań. Nie musisz niczego kupować.</span></li>
+        <li class="flex gap-3"><span aria-hidden="true" class="font-mono text-terminal-green">✓</span><span>5 konkretnych rzeczy do poprawy, napisanych prostym językiem.</span></li>
+        <li class="flex gap-3"><span aria-hidden="true" class="font-mono text-terminal-green">✓</span><span>Nie masz strony? Sprawdzę samą wizytówkę firmy w Google.</span></li>
+        <li class="flex gap-3"><span aria-hidden="true" class="font-mono text-terminal-green">✓</span><span>Wynik dostajesz e-mailem. Odpowiadam do 24 h w dni robocze.</span></li>
+      </ul>
+      <div class="rounded-xl border border-border bg-surface-2 p-6 shadow-warm-md lg:p-8"><AuditForm client:visible /></div>
+    </div>
+  </Section>
+</Base>

@@ -14,6 +14,7 @@ const { entry } = Astro.props;
 const d = entry.data;
 const { Content } = await render(entry);
 const all = await allServices();
+const industryKey: Record<string, string> = { "menu-qr-dla-restauracji": "gastronomia", "strony-dla-salonow-beauty": "beauty", "strony-dla-warsztatow-i-fachowcow": "warsztat" };
 const related = d.related.map((id) => all.find((s) => s.id === id)).filter(Boolean) as Service[];
 const url = new URL(serviceUrl(entry), Astro.site).toString();
 
@@ -119,7 +120,7 @@ const faqLd = {
   <!-- Formularz z ustawioną branżą -->
   <Section id="formularz" tone="surface" eyebrow="darmowy szkic" title="Opisz firmę, a przygotuję szkic" lead={`Odpowiem ${SITE.reply}. Szkic dostajesz w 48 h od rozmowy.`}>
     <div class="max-w-xl rounded-xl border border-border bg-surface-2 p-6 shadow-warm-md lg:p-8" data-reveal>
-      <ContactForm client:visible industry={d.formIndustry} defaultPackage={d.formPackage} />
+      <ContactForm client:visible defaultIndustry={industryKey[entry.id] ?? "inna"} defaultPackage={d.formPackage} />
     </div>
   </Section>
 </Base>

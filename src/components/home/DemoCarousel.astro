@@ -19,6 +19,7 @@ import DemoSiteMock from "./DemoSiteMock.astro";
         <figcaption class="mt-3 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
           <span class="text-foreground">{d.name}</span>
           <Badge tone="green">projekt demonstracyjny</Badge>
+          <a href={`/demo/${d.slug}`} class="inline-flex min-h-[44px] items-center font-mono text-primary underline-offset-4 hover:underline">Zobacz demo →</a>
         </figcaption>
       </figure>
     ))}

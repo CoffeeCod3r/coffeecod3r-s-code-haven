@@ -1,6 +1,7 @@
 import type { APIRoute, GetStaticPaths } from "astro";
 import { getCollection } from "astro:content";
 import { renderOg } from "../../lib/og";
+import { cases } from "../../data/realizacje";
 import { allServices, showDrafts } from "../../lib/services";
 
 type Og = { kicker: string; title: string; footer?: string };
@@ -11,6 +12,8 @@ export const getStaticPaths: GetStaticPaths = async () => {
     { params: { slug: "uslugi" }, props: { kicker: "uslugi", title: "Strony, menu QR i systemy dla małych firm", footer: "od 390 zł" } },
     { params: { slug: "blog" }, props: { kicker: "blog", title: "Blog: strony i automatyzacje bez żargonu" } },
   ];
+  out.push({ params: { slug: "realizacje" }, props: { kicker: "realizacje", title: "Systemy i strony: co potrafię zbudować", footer: "projekty demonstracyjne" } });
+  for (const c of cases) out.push({ params: { slug: `realizacje/${c.slug}` }, props: { kicker: c.kicker, title: c.title, footer: "projekt demonstracyjny" } });
   for (const s of await allServices()) {
     out.push({
       params: { slug: s.data.path ? s.id : `uslugi/${s.id}` },

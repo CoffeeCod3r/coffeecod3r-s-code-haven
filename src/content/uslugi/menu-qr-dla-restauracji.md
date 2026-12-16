@@ -27,7 +27,7 @@ package:
   note: "Chcesz też pełną stronę z rezerwacją stolika? Zobacz pakiet Wizytówka od 800 zł."
 demo:
   kind: site
-  site: "Restauracja z menu QR"
+  site: "Kebab z menu QR"
 faq:
   - q: "Czy kod QR zmienia się, gdy zmieniam menu?"
     a: "Nie. Kod prowadzi do stałego adresu, a Ty zmieniasz tylko treść karty. Raz wydrukowany kod na stolikach służy dalej."

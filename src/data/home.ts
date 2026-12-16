@@ -67,6 +67,7 @@ export const included = [
 
 export const showcase = [
   {
+    slug: "eventflow",
     title: "EventFlow",
     problem: "Agencje eventowe prowadzą budżety, faktury i harmonogramy w wielu plikach Excela.",
     built: "System, który wczytuje budżet z Excela, rozpoznaje faktury podwykonawców (OCR) i pokazuje harmonogram cash flow. Do tego oferty z rewizjami, dziennik produkcji i czat zespołu.",
@@ -74,6 +75,7 @@ export const showcase = [
     demo: "https://coffeecod3r.github.io/AgencjaEventowaWeb/",
   },
   {
+    slug: "legal-office-system",
     title: "Legal Office System",
     problem: "Kancelaria prowadzi sprawy, terminy i dokumenty w kilku różnych miejscach.",
     built: "System ze sprawami sądowymi, terminami, zadaniami, dokumentami, czatem i fakturami. Każda rola ma własne uprawnienia.",
@@ -82,12 +84,7 @@ export const showcase = [
   },
 ];
 
-export const demoSites = [
-  { name: "Barber", accent: "#c8773a", cta: "Umów wizytę", items: ["Strzyżenie", "Broda", "Combo"] },
-  { name: "Salon beauty", accent: "#c76f8a", cta: "Zarezerwuj termin", items: ["Stylizacja", "Manicure", "Brwi i rzęsy"] },
-  { name: "Restauracja z menu QR", accent: "#7bd88f", cta: "Zobacz menu", items: ["Przystawki", "Dania główne", "Desery"] },
-  { name: "Warsztat", accent: "#5f9bd8", cta: "Zadzwoń", items: ["Przegląd", "Wymiana oleju", "Diagnostyka"] },
-];
+export { demos as demoSites } from "./demos";
 
 export const steps = [
   { title: "Rozmowa 15 min", text: "Mówisz, czym się zajmujesz i czego potrzebujesz. Ja pytam i podaję cenę." },

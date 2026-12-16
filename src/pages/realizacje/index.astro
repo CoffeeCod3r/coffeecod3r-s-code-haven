@@ -1,0 +1,56 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHeader from "../../components/seo/PageHeader.astro";
+import Breadcrumbs from "../../components/seo/Breadcrumbs.astro";
+import Devices from "../../components/realizacje/Devices.astro";
+import DemoSiteMock from "../../components/home/DemoSiteMock.astro";
+import { Badge, Card, Section } from "../../components/ui";
+import { Testimonial } from "../../components/ui";
+import { cases } from "../../data/realizacje";
+import { demos } from "../../data/demos";
+import { testimonials } from "../../data/testimonials";
+import { SITE } from "../../data/site";
+const showReviews = SITE.showTestimonials && testimonials.some((t) => t.quote && t.author && t.company && t.googleUrl);
+---
+<Base title="Realizacje: systemy i strony dla firm | CoffeeCod3r" description="Case study EventFlow i Legal Office System oraz dema stron dla barbera, mechanika, salonu paznokci, hydraulika i gastronomii. Projekty demonstracyjne." ctaHref="/kontakt?temat=szkic" ogImage="/og/realizacje.png">
+  <Breadcrumbs items={[{ name: "Strona główna", href: "/" }, { name: "Realizacje" }]} />
+
+  <PageHeader kicker="realizacje" title="Co potrafię zbudować" lead="To projekty demonstracyjne. Dane w zrzutach ekranu są przykładowe, a nie prawdziwych klientów." />
+  <Section>
+    <div class="grid gap-10 lg:grid-cols-2">
+      {cases.map((c, i) => (
+        <a href={`/realizacje/${c.slug}`} class="group block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" data-reveal style={`--i:${i}`}>
+          <Devices desktop={c.desktop} alt={c.alt} name={`case-${c.slug}`} sizes="(min-width:1024px) 560px, 100vw" />
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <h2 class="text-step-2 group-hover:text-primary">{c.title}</h2>
+            <Badge tone="green">projekt demonstracyjny</Badge>
+          </div>
+          <p class="mt-2 text-muted-foreground">{c.lead}</p>
+          <p class="mt-3 font-mono text-sm text-primary">Zobacz case study →</p>
+        </a>
+      ))}
+    </div>
+  </Section>
+
+  <Section tone="surface" id="dema" eyebrow="dema branżowe" title="Dema branżowe" lead="Tak mogą wyglądać strony dla różnych branż. To makiety z fikcyjnymi firmami i przykładowymi cenami.">
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {demos.map((d, i) => (
+        <a href={`/demo/${d.slug}`} class="group block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" data-reveal style={`--i:${i}`}>
+          <DemoSiteMock d={d} />
+          <div class="mt-3 flex flex-wrap items-center gap-2 text-sm">
+            <span class="text-foreground group-hover:text-primary">{d.name}</span>
+            <Badge tone="green">projekt demonstracyjny</Badge>
+          </div>
+        </a>
+      ))}
+    </div>
+  </Section>
+
+  {showReviews && (
+    <Section eyebrow="opinie" title="Opinie klientów">
+      <div class="grid gap-6 md:grid-cols-2">
+        {testimonials.map((t, i) => <Testimonial quote={t.quote} author={t.author} role={t.company} source="opinia w Google" sourceUrl={t.googleUrl} index={i} />)}
+      </div>
+    </Section>
+  )}
+</Base>

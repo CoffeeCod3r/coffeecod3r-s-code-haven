@@ -100,7 +100,7 @@ import { trust, problems, packages, included, showcase, about, faq } from "../da
             <div><dt class="font-mono text-xs uppercase text-primary">Co to daje</dt><dd class="mt-1">{s.benefit}</dd></div>
           </dl>
           <div class="mt-6 flex-1"></div>
-          <Button href={s.demo} variant="secondary" target="_blank" rel="noopener noreferrer">Zobacz demo →</Button>
+          <div class="flex flex-wrap gap-3"><Button href={`/realizacje/${s.slug}`}>Zobacz case study</Button><Button href={s.demo} variant="secondary" target="_blank" rel="noopener noreferrer">Zobacz demo →</Button></div>
         </Card>
       ))}
     </div>

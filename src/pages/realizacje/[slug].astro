@@ -1,0 +1,74 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumbs from "../../components/seo/Breadcrumbs.astro";
+import JsonLd from "../../components/seo/JsonLd.astro";
+import Devices from "../../components/realizacje/Devices.astro";
+import ContactForm from "../../components/home/ContactForm";
+import { Badge, Button, Card, Section } from "../../components/ui";
+import { cases } from "../../data/realizacje";
+import { allServices, serviceUrl } from "../../lib/services";
+
+export function getStaticPaths() {
+  return cases.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props;
+const svc = (await allServices()).find((s) => s.id === c.service);
+const ld = {
+  "@context": "https://schema.org", "@type": "CreativeWork", name: c.title, description: c.seoDescription,
+  url: new URL(`/realizacje/${c.slug}`, Astro.site).toString(), creator: { "@type": "Person", name: "Michał (CoffeeCod3r)" },
+};
+---
+<Base title={c.seoTitle} description={c.seoDescription} ctaHref="#formularz" ogImage={`/og/realizacje/${c.slug}.png`}>
+  <Fragment slot="head"><JsonLd data={ld} /></Fragment>
+  <Breadcrumbs items={[{ name: "Strona główna", href: "/" }, { name: "Realizacje", href: "/realizacje" }, { name: c.title }]} />
+
+  <section class="px-6 pb-14 pt-8">
+    <div class="container-grid grid gap-10 p-0 lg:grid-cols-2 lg:items-center">
+      <div>
+        <p class="font-mono text-sm text-terminal-green">&gt; {c.kicker}</p>
+        <h1 class="mt-3 text-step-4">{c.title}</h1>
+        <p class="mt-5 text-step-1 text-muted-foreground">{c.lead}</p>
+        <div class="mt-4"><Badge tone="green">projekt demonstracyjny</Badge></div>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <Button href={c.demo} size="lg" target="_blank" rel="noopener noreferrer">Zobacz demo →</Button>
+          <Button href="#formularz" variant="secondary" size="lg">Chcę podobny system</Button>
+        </div>
+      </div>
+      <Devices desktop={c.desktop} mobile={c.mobile} alt={c.alt} name={`case-${c.slug}`} eager sizes="(min-width:1024px) 600px, 100vw" />
+    </div>
+  </section>
+
+  <Section tone="surface" eyebrow="problem" title="Z czym zaczynałem">
+    <p class="max-w-3xl text-step-1 text-muted-foreground">{c.problem}</p>
+  </Section>
+
+  <Section eyebrow="co zbudowałem" title="Rozwiązanie">
+    <p class="max-w-3xl text-step-1 text-muted-foreground">{c.built}</p>
+  </Section>
+
+  <Section tone="surface" eyebrow="funkcje" title="Najważniejsze funkcje">
+    <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {c.features.map((f, i) => (
+        <li data-reveal style={`--i:${i}`} class="rounded-lg border border-border bg-surface-2 p-5">
+          <p class="font-mono text-sm text-foreground"><span class="text-terminal-green">✓</span> {f.title}</p>
+          <p class="mt-2 text-sm text-muted-foreground">{f.text}</p>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section eyebrow="co to daje" title="Co to daje">
+    <ul class="max-w-2xl space-y-3 text-step-0">
+      {c.benefits.map((b) => <li class="flex gap-3"><span aria-hidden="true" class="font-mono text-primary">→</span><span>{b}</span></li>)}
+    </ul>
+    <div class="mt-8 flex flex-wrap gap-4">
+      <Button href={c.demo} target="_blank" rel="noopener noreferrer">Zobacz demo →</Button>
+      {svc && <Button href={serviceUrl(svc)} variant="secondary">Zobacz usługę: {svc.data.name}</Button>}
+    </div>
+    <p class="mt-6 max-w-2xl font-mono text-xs text-muted-foreground">Projekt demonstracyjny. Dane widoczne na zrzutach ekranu są przykładowe i nie dotyczą prawdziwych klientów.</p>
+  </Section>
+
+  <Section id="formularz" tone="surface" eyebrow="darmowy szkic" title="Potrzebujesz czegoś podobnego?" lead="Opisz, co robisz w firmie. Odpowiem do 24 h w dni robocze.">
+    <div class="max-w-xl rounded-xl border border-border bg-surface-2 p-6 shadow-warm-md lg:p-8"><ContactForm client:visible defaultPackage="systemy" /></div>
+  </Section>
+</Base>

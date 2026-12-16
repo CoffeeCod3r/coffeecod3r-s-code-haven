@@ -200,3 +200,21 @@ main h1 { view-transition-name: page-title; }
 .prose-site ol { list-style: decimal; padding-left: 1.25rem; }
 .prose-site blockquote { border-left: 3px solid hsl(var(--primary)); padding-left: 1rem; font-style: italic; }
 .prose-site code { font-family: 'JetBrains Mono', monospace; font-size: 0.9em; }
+
+/* Filiżanka „wysłano” */
+.cup-pop { animation: cup-pop .5s cubic-bezier(.2,1.4,.4,1) both; }
+.steam { stroke-dasharray: 40; stroke-dashoffset: 40; opacity: 0; animation: steam 2.2s ease-in-out infinite; }
+.steam-2 { animation-delay: .35s; } .steam-3 { animation-delay: .7s; }
+.cup-check { stroke-dasharray: 40; stroke-dashoffset: 40; animation: draw .5s .35s ease-out forwards; }
+@keyframes cup-pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes steam { 0% { stroke-dashoffset: 40; opacity: 0; } 40% { opacity: .9; } 100% { stroke-dashoffset: -10; opacity: 0; } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .cup-pop, .steam, .cup-check { animation: none !important; }
+  .steam { opacity: .7; stroke-dashoffset: 0; }
+  .cup-check { stroke-dashoffset: 0; }
+}
+
+/* Wskaźnik wyniku (audyt) */
+.gauge-arc { transition: stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1); }
+@media (prefers-reduced-motion: reduce) { .gauge-arc { transition: none; } }

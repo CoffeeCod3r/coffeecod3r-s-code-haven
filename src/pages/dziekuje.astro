@@ -1,0 +1,29 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/seo/PageHeader.astro";
+import { Button, Section } from "../components/ui";
+import { SITE } from "../data/site";
+---
+<Base title="Dziękuję za wiadomość | CoffeeCod3r" description="Wiadomość dotarła. Odezwę się do 24 h w dni robocze." noindex stickyCta={false}>
+  <PageHeader kicker="dziękuję" title="Dziękuję! Wiadomość dotarła." />
+  <Section>
+    <div class="max-w-2xl space-y-4 text-step-1">
+      <p data-for="szkic">Odezwę się {SITE.reply}.</p>
+      <p data-for="audyt" hidden>Wynik audytu wyślę e-mailem w ciągu 48 h. Odezwę się do 24 h w dni robocze, jeśli będę miał pytania.</p>
+      <p class="text-muted-foreground">Tymczasem zobacz, co już zbudowałem.</p>
+      <div class="flex flex-wrap gap-4 pt-2">
+        <Button href="/realizacje" size="lg">Zobacz realizacje</Button>
+        <Button href="/" variant="secondary" size="lg">Wróć na stronę główną</Button>
+      </div>
+    </div>
+  </Section>
+</Base>
+<script>
+  function pick() {
+    if (location.pathname.replace(/\/$/, "") !== "/dziekuje") return;
+    const audit = new URLSearchParams(location.search).get("typ") === "audyt";
+    document.querySelector<HTMLElement>('[data-for="audyt"]')!.hidden = !audit;
+    document.querySelector<HTMLElement>('[data-for="szkic"]')!.hidden = audit;
+  }
+  document.addEventListener("astro:page-load", pick);
+</script>

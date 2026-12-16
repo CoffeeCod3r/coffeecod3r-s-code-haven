@@ -3,7 +3,7 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const links = [
   { href: "/", label: "Strona główna", match: (p: string) => p === "/" },
   { href: "/#pakiety", label: "Oferta", match: () => false },
-  { href: "/#realizacje", label: "Realizacje", match: () => false },
+  { href: "/realizacje", label: "Realizacje", match: (p: string) => p.startsWith("/realizacje") || p.startsWith("/demo") },
   { href: "/portfolio", label: "Portfolio", match: (p: string) => p.startsWith("/portfolio") },
   { href: "/kontakt", label: "Kontakt", match: (p: string) => p === "/kontakt" },
 ];

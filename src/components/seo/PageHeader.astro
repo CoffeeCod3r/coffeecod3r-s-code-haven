@@ -1,0 +1,11 @@
+---
+// Nagłówek strony (H1) bez animacji wejścia: tekst widać od razu, co poprawia LCP.
+const { kicker, title, lead } = Astro.props as { kicker: string; title: string; lead?: string };
+---
+<header class="px-6 pb-4 pt-8">
+  <div class="container-grid p-0">
+    <p class="font-mono text-sm text-terminal-green">&gt; {kicker}</p>
+    <h1 class="mt-3 max-w-3xl text-step-4">{title}</h1>
+    {lead && <p class="mt-5 max-w-2xl text-step-1 text-muted-foreground">{lead}</p>}
+  </div>
+</header>

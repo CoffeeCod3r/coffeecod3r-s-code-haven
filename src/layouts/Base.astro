@@ -5,6 +5,7 @@ import Footer from "../components/Footer.astro";
 import CupCursor from "../components/ui/CupCursor.astro";
 import StickyCTA from "../components/ui/StickyCTA.astro";
 import { SITE } from "../data/site";
+import { contactLinks } from "../lib/contact";
 import "../styles/tokens.css";
 import "../styles/fonts.css";
 import "../styles/global.css";
@@ -75,7 +76,7 @@ const ogUrl = new URL(ogImage, Astro.site);
         <slot />
       </main>
       <Footer />
-      {stickyCta && <StickyCTA phone={SITE.phone} email={SITE.email} quoteHref={ctaHref} />}
+      {stickyCta && <StickyCTA tel={contactLinks.tel} whatsapp={contactLinks.whatsapp} messenger={contactLinks.messenger} mail={contactLinks.mail} quoteHref={ctaHref} />}
     </div>
     <script>
       // Wejście sekcji przy przewijaniu (IntersectionObserver); bez JS wszystko jest widoczne.

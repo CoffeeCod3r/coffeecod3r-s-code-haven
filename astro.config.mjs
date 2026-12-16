@@ -8,7 +8,7 @@ export default defineConfig({
   site: "https://coffeecod3r.dev",
   output: "static",
   build: { inlineStylesheets: "always" },
-  integrations: [react(), mdx(), sitemap({ filter: (page) => !page.includes("/design") })],
+  integrations: [react(), mdx(), sitemap({ filter: (page) => !page.includes("/design") && !page.includes("/dziekuje") && !page.includes("/demo/") })],
   redirects: {
     "/about": "/portfolio/o-mnie",
     "/projects": "/portfolio/projekty",

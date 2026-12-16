@@ -1,19 +1,55 @@
 ---
 import Base from "../layouts/Base.astro";
 import { SITE } from "../data/site";
+const L = SITE.legal;
 ---
-<Base title="Polityka prywatności — CoffeeCod3r" description="Jak przetwarzam dane z formularza kontaktowego i czy ta strona używa ciasteczek.">
-  <section class="pt-28 pb-20 px-6 max-w-2xl mx-auto text-muted-foreground leading-relaxed space-y-4">
+<Base title="Polityka prywatności | CoffeeCod3r" description="Jak przetwarzam dane z formularzy kontaktowych i audytu, z kim je dzielę i jakie masz prawa." stickyCta={false}>
+  <article class="mx-auto max-w-2xl space-y-4 px-6 pb-20 pt-28 leading-relaxed text-muted-foreground">
+    <p role="note" class="rounded-md border border-primary/60 bg-surface-2 p-4 font-mono text-sm text-primary">
+      SZABLON DO UZUPEŁNIENIA. Miejsca w nawiasach kwadratowych [ ] wypełnię własnymi danymi, a całość sprawdzę przed publikacją. Ten tekst nie jest poradą prawną.
+    </p>
     <h1 class="text-4xl text-foreground">Polityka prywatności</h1>
-    <p><strong class="text-foreground">Administrator danych:</strong> Michał „CoffeeCod3r”, Opole. Kontakt: <a class="text-primary underline" href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
-    <h2 class="text-2xl text-foreground pt-4">Jakie dane zbieram</h2>
-    <p>Tylko te, które sam wpisujesz w formularzu lub w wiadomości: imię lub nazwę firmy, e-mail lub telefon i treść zapytania.</p>
-    <h2 class="text-2xl text-foreground pt-4">Po co i na jakiej podstawie</h2>
-    <p>Aby odpowiedzieć na Twoje zapytanie i przesłać ofertę (art. 6 ust. 1 lit. a i b RODO – Twoja zgoda oraz działania przed zawarciem umowy). Dane przechowuję tak długo, jak trwa rozmowa, a potem do czasu wygaśnięcia roszczeń lub do wycofania zgody.</p>
-    <h2 class="text-2xl text-foreground pt-4">Twoje prawa</h2>
-    <p>Masz prawo dostępu do danych, sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia oraz wycofania zgody w każdej chwili. Możesz też złożyć skargę do Prezesa UODO.</p>
-    <h2 class="text-2xl text-foreground pt-4">Ciasteczka</h2>
-    <p>Ta strona nie używa ciasteczek śledzących ani analitycznych. Czcionki pobierane są z Google Fonts, co oznacza kontakt z serwerami Google.</p>
-    <p class="text-xs font-mono">Wersja robocza – przed publikacją warto ją przejrzeć z prawnikiem i uzupełnić o dane rejestrowe działalności.</p>
-  </section>
+    <p>Ostatnia aktualizacja: [DATA].</p>
+
+    <h2 class="pt-4 text-2xl text-foreground">1. Kto odpowiada za Twoje dane</h2>
+    <p>Administratorem danych jest {L.owner}, prowadzący działalność pod nazwą {L.business}, {L.address}, NIP {L.nip} („administrator”, „ja”). Kontakt w sprawach danych: <a class="text-primary underline" href={`mailto:${SITE.email}`}>{SITE.email}</a>{SITE.phone && <>, tel. {SITE.phone}</>}.</p>
+
+    <h2 class="pt-4 text-2xl text-foreground">2. Jakie dane zbieram i po co</h2>
+    <ul class="list-disc space-y-3 pl-5">
+      <li><strong class="text-foreground">Formularz kontaktowy („darmowy szkic”).</strong> Imię, nazwa firmy (opcjonalnie), telefon lub e-mail, branża, wybrany pakiet, treść wiadomości i adres podstrony, z której wysłano formularz. Cel: odpowiedź na zapytanie i przesłanie oferty. Podstawa: Twoja zgoda (art. 6 ust. 1 lit. a RODO) oraz działania przed zawarciem umowy na Twoje żądanie (art. 6 ust. 1 lit. b).</li>
+      <li><strong class="text-foreground">Formularz darmowego audytu.</strong> Adres strony lub nazwa firmy w Google, e-mail i, jeśli sam uruchomisz test, wyniki testu szybkości. Cel: przygotowanie i wysłanie audytu. Podstawa: Twoja zgoda (art. 6 ust. 1 lit. a).</li>
+      <li><strong class="text-foreground">Kontakt telefoniczny, WhatsApp, Messenger, e-mail.</strong> Gdy sam do mnie piszesz lub dzwonisz, przetwarzam dane, które mi podasz, żeby odpowiedzieć. Podstawa: art. 6 ust. 1 lit. f RODO (mój uzasadniony interes: odpowiedź na wiadomość) albo lit. b, gdy dotyczy to zawarcia umowy.</li>
+      <li><strong class="text-foreground">Ochrona przed spamem.</strong> Formularze zawierają ukryte pole-pułapkę i mogą korzystać z Cloudflare Turnstile. Podstawa: art. 6 ust. 1 lit. f RODO (bezpieczeństwo formularzy).</li>
+      <li><strong class="text-foreground">Rozliczenia.</strong> Jeśli zostaniemy klientem i wykonawcą, dane z faktur przechowuję zgodnie z przepisami podatkowymi (art. 6 ust. 1 lit. c RODO). Faktury wystawiam przez platformę Useme.</li>
+    </ul>
+    <p>Podanie danych jest dobrowolne, ale bez telefonu lub e-maila nie będę mógł odpowiedzieć.</p>
+
+    <h2 class="pt-4 text-2xl text-foreground">3. Komu przekazuję dane</h2>
+    <p>Dane trafiają tylko do podmiotów, które pomagają mi je obsłużyć:</p>
+    <ul class="list-disc space-y-1 pl-5">
+      <li>[DOSTAWCA HOSTINGU: Cloudflare / Netlify / Vercel], który udostępnia stronę;</li>
+      <li>[DOSTAWCA FORMULARZA I POCZTY: np. Formspree albo Cloudflare Workers + Resend], przez którego wiadomość z formularza trafia do mnie;</li>
+      <li>Cloudflare (Turnstile), jeśli ochrona antyspamowa jest włączona. Skrypt ładuje się dopiero, gdy zaczniesz wypełniać formularz;</li>
+      <li>Google (PageSpeed Insights), tylko jeśli sam klikniesz „Sprawdź szybkość teraz”. Wtedy wpisany adres strony jest wysyłany do Google;</li>
+      <li>dostawca poczty e-mail, której używam do kontaktu ([DOSTAWCA POCZTY]);</li>
+      <li>WhatsApp (Meta) lub Messenger (Meta), tylko jeśli sam wybierzesz taki kanał kontaktu.</li>
+    </ul>
+    <p>Niektórzy z nich mogą przetwarzać dane poza Europejskim Obszarem Gospodarczym. Dzieje się to na podstawie standardowych klauzul umownych lub decyzji o odpowiednim stopniu ochrony. [DO SPRAWDZENIA dla wybranych dostawców.]</p>
+
+    <h2 class="pt-4 text-2xl text-foreground">4. Jak długo przechowuję dane</h2>
+    <ul class="list-disc space-y-1 pl-5">
+      <li>Zapytania bez dalszej współpracy: do [12] miesięcy od ostatniej wiadomości albo do wycofania zgody.</li>
+      <li>Dane związane z umową i fakturami: tyle, ile wymagają przepisy (zwykle 5 lat od końca roku podatkowego), oraz do czasu przedawnienia roszczeń.</li>
+    </ul>
+
+    <h2 class="pt-4 text-2xl text-foreground">5. Twoje prawa</h2>
+    <p>Masz prawo do dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia, sprzeciwu wobec przetwarzania opartego na uzasadnionym interesie oraz wycofania zgody w każdej chwili (wycofanie nie wpływa na zgodność z prawem wcześniejszego przetwarzania). Napisz na <a class="text-primary underline" href={`mailto:${SITE.email}`}>{SITE.email}</a>. Możesz też złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (uodo.gov.pl).</p>
+    <p>Nie podejmuję wobec Ciebie decyzji w sposób zautomatyzowany i nie profiluję Cię.</p>
+
+    <h2 class="pt-4 text-2xl text-foreground">6. Ciasteczka i podobne technologie</h2>
+    <p>Ta strona nie używa ciasteczek śledzących, reklamowych ani analitycznych. Czcionki są zapisane na tej stronie, więc nie pobieram ich od Google. Jeśli włączona jest ochrona Cloudflare Turnstile, Cloudflare może zapisać w przeglądarce niewielki znacznik potrzebny do weryfikacji. [DO SPRAWDZENIA w dokumentacji Cloudflare przed publikacją.] Jeśli kiedyś dodam analitykę lub inne narzędzia, poproszę Cię o zgodę przed ich uruchomieniem.</p>
+
+    <h2 class="pt-4 text-2xl text-foreground">7. Zmiany</h2>
+    <p>Jeśli zmienię sposób przetwarzania danych, zaktualizuję ten tekst i datę na górze.</p>
+  </article>
 </Base>

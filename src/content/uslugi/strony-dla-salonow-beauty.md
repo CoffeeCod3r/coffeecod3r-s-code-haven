@@ -27,7 +27,7 @@ package:
   note: "Własny system rezerwacji zamiast zewnętrznego kalendarza wyceniam osobno jako automatyzację."
 demo:
   kind: site
-  site: "Salon beauty"
+  site: "Salon paznokci"
 faq:
   - q: "Czy strona współpracuje z Booksy?"
     a: "Dodaję przycisk, który prowadzi do Twojego profilu lub kalendarza w Booksy. Klientka rezerwuje tam, gdzie już masz kalendarz. Jeśli używasz innego narzędzia, ustalimy, jak je podłączyć."

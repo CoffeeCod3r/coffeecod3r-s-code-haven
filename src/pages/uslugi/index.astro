@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import PageHeader from "../../components/seo/PageHeader.astro";
 import Breadcrumbs from "../../components/seo/Breadcrumbs.astro";
 import { Card, Section } from "../../components/ui";
 import { allServices, serviceUrl } from "../../lib/services";
@@ -7,7 +8,8 @@ const services = await allServices();
 ---
 <Base title="Usługi: strony, menu QR, automatyzacje | CoffeeCod3r" description="Strony internetowe, menu QR, profil w Google, automatyzacje i systemy dla małych firm z Opola. Zobacz usługi i ceny od 390 zł." ctaHref="/kontakt?temat=szkic" ogImage="/og/uslugi.png">
   <Breadcrumbs items={[{ name: "Strona główna", href: "/" }, { name: "Usługi" }]} />
-  <Section eyebrow="usługi" title="Usługi dla małych firm" lead="Strony, menu QR, profil w Google, automatyzacje i systemy. Ceny „od”, stały termin w umowie.">
+  <PageHeader kicker="usługi" title="Usługi dla małych firm" lead="Strony, menu QR, profil w Google, automatyzacje i systemy. Ceny „od”, stały termin w umowie." />
+  <Section>
     <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {services.map((s, i) => (
         <Card index={i} hoverable class="flex flex-col">

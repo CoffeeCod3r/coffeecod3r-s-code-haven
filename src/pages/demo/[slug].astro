@@ -1,0 +1,64 @@
+---
+import Base from "../../layouts/Base.astro";
+import { Badge, Button } from "../../components/ui";
+import { demos } from "../../data/demos";
+import { allServices, serviceUrl } from "../../lib/services";
+
+export function getStaticPaths() {
+  return demos.map((d) => ({ params: { slug: d.slug }, props: { d } }));
+}
+const { d } = Astro.props;
+const svc = (await allServices()).find((s) => s.id === d.service);
+---
+<Base title={`${d.name}: projekt demonstracyjny | CoffeeCod3r`} description={`Projekt demonstracyjny strony: ${d.name.toLowerCase()}. Fikcyjna firma i przykładowe ceny.`} noindex stickyCta={false}>
+  <div class="px-6 pt-20">
+    <div class="container-grid p-0">
+      <p role="note" class="rounded-md border border-terminal-green/40 bg-terminal-green/10 px-4 py-3 font-mono text-sm text-terminal-green">
+        Projekt demonstracyjny: fikcyjna firma i przykładowe ceny. <a href="/realizacje" class="underline underline-offset-4">← wróć do realizacji</a>
+      </p>
+    </div>
+  </div>
+
+  <section class="px-6 py-16" style={`--demo:${d.accent}`}>
+    <div class="container-grid p-0">
+      <h1 class="text-step-4">{d.business}</h1>
+      <p class="mt-4 max-w-xl text-step-1 text-muted-foreground">{d.tagline}</p>
+      <span class="mt-8 inline-flex min-h-[52px] items-center rounded-md px-8 font-mono text-base font-semibold text-[#14110f]" style={`background:${d.accent}`}>{d.cta}</span>
+      <p class="mt-2 font-mono text-xs text-muted-foreground">przycisk przykładowy (nie jest aktywny w demie)</p>
+    </div>
+  </section>
+
+  <section class="border-y border-border bg-surface px-6 py-14">
+    <div class="container-grid grid gap-10 p-0 md:grid-cols-2">
+      <div>
+        <h2 class="text-step-2">{d.menuTitle}</h2>
+        <ul class="mt-5 divide-y divide-border">
+          {d.menu.map((m) => (
+            <li class="flex items-baseline justify-between gap-4 py-3">
+              <span><span class="text-foreground">{m.name}</span>{m.note && <span class="block text-sm text-muted-foreground">{m.note}</span>}</span>
+              <span class="font-mono text-sm" style={`color:${d.accent}`}>{m.price}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-3 font-mono text-xs text-muted-foreground">ceny przykładowe</p>
+      </div>
+      <div>
+        <h2 class="text-step-2">Godziny otwarcia</h2>
+        <ul class="mt-5 space-y-2 text-muted-foreground">{d.hours.map((h) => <li>{h}</li>)}</ul>
+        <h2 class="mt-10 text-step-2">Dojazd i kontakt</h2>
+        <p class="mt-3 text-muted-foreground">W prawdziwej stronie: mapa, adres i numer telefonu z przyciskiem „Zadzwoń”.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="px-6 py-16">
+    <div class="container-grid p-0">
+      <p class="max-w-2xl text-muted-foreground">{d.about}</p>
+      <div class="mt-8 flex flex-wrap items-center gap-4">
+        <Badge tone="green">projekt demonstracyjny</Badge>
+        <Button href="/kontakt?temat=szkic">Chcę taką stronę</Button>
+        {svc && <Button href={serviceUrl(svc)} variant="secondary">Zobacz usługę</Button>}
+      </div>
+    </div>
+  </section>
+</Base>
