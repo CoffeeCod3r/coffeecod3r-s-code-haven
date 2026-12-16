@@ -1,0 +1,122 @@
+---
+import Base from "../layouts/Base.astro";
+
+const stack = [
+  { title: "Frontend", items: ["React", "TypeScript", "JavaScript", "Next.js", "Tailwind CSS", "Angular", "TanStack Query", "Zustand"] },
+  { title: "Backend i dane", items: ["Node.js", "Express", "Python", "FastAPI", "REST API", "Supabase", "PostgreSQL", "Firebase"] },
+  { title: "Narzędzia", items: ["Git", "Docker", "CI/CD", "testy automatyczne", "n8n", "automatyzacje AI/RAG"] },
+  { title: "Biuro i języki", items: ["Microsoft Excel", "Word", "PowerPoint", "angielski B2"] },
+];
+
+const projects = [
+  {
+    name: "prezentoskop.pl",
+    desc: "Działający publicznie serwis doboru prezentów: 5 propozycji z polskich sklepów w ok. 60 sekund, z ceną i uzasadnieniem.",
+    tech: "TypeScript · integracje API · AI",
+    links: [
+      { label: "prezentoskop.pl", href: "https://prezentoskop.pl" },
+      { label: "repozytorium TrafioneShop", href: "https://github.com/CoffeeCod3r/TrafioneShop" },
+    ],
+  },
+  {
+    name: "SupportPilot",
+    desc: "Asystent AI obsługi klienta z RAG i cytowaniem źródeł w odpowiedziach.",
+    tech: "Python · FastAPI · n8n · pgvector",
+    links: [{ label: "github.com/CoffeeCod3r/supportpilot", href: "https://github.com/CoffeeCod3r/supportpilot" }],
+  },
+  {
+    name: "Legal Office System",
+    desc: "System dla kancelarii prawnej: sprawy, terminy sądowe, obieg dokumentów, faktury i moduł finansowy z obsługą wyciągów MT940.",
+    tech: "React · TypeScript · Tailwind CSS",
+    links: [{ label: "github.com/CoffeeCod3r/legal-office-system", href: "https://github.com/CoffeeCod3r/legal-office-system" }],
+  },
+  {
+    name: "EventFlow",
+    desc: "System dla agencji eventowej: import budżetów z Excela, OCR faktur, cash-flow, oferty i dziennik produkcji.",
+    tech: "React · TypeScript · Node.js",
+    links: [{ label: "github.com/CoffeeCod3r/AgencjaEventowaWeb", href: "https://github.com/CoffeeCod3r/AgencjaEventowaWeb" }],
+  },
+  {
+    name: "Joinly",
+    desc: "Mapa aktywności społecznych z waitlistą i systemem poleceń.",
+    tech: "React · Supabase · REST API",
+    links: [{ label: "joinly.tech", href: "https://joinly.tech" }],
+  },
+];
+---
+
+<Base
+  title="Michał Stępczyński — Junior Full-Stack Developer | CoffeeCod3r"
+  description="Michał Stępczyński, Junior Full-Stack Developer z Opola: React, TypeScript, Node.js, Python, Supabase. Projekty, stack i kontakt dla rekruterów."
+>
+  <main class="mx-auto w-full max-w-4xl px-4 py-16 sm:py-20">
+    <header>
+      <p class="font-mono text-sm text-primary">&gt; dla_rekruterow.ts</p>
+      <h1 class="mt-4 text-4xl font-bold leading-tight text-foreground sm:text-5xl">Michał Stępczyński</h1>
+      <p class="mt-3 text-xl text-foreground">Junior Full-Stack Developer</p>
+      <p class="mt-2 text-muted-foreground">Opole / zdalnie / hybryda (Wrocław, Katowice, Gliwice) · dostępny od zaraz</p>
+      <p class="mt-6 max-w-2xl leading-relaxed text-muted-foreground">
+        Buduję kompletne aplikacje webowe: od interfejsu React/TypeScript, przez API Node.js i Python, po bazę danych Supabase/PostgreSQL. Prowadzę działający publicznie serwis prezentoskop.pl i zbudowałem systemy biznesowe dla kancelarii prawnej oraz agencji eventowej.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3 font-mono text-sm">
+        <a class="rounded-full border border-border px-4 py-2 text-foreground hover:text-primary" href="https://github.com/CoffeeCod3r">GitHub</a>
+        <a class="rounded-full border border-border px-4 py-2 text-foreground hover:text-primary" href="https://www.linkedin.com/in/michał-stępczyński-72886a359">LinkedIn</a>
+        <a class="rounded-full border border-border px-4 py-2 text-foreground hover:text-primary" href="mailto:michal.stepczynski2006@gmail.com">michal.stepczynski2006@gmail.com</a>
+      </div>
+    </header>
+
+    <section class="mt-16">
+      <h2 class="font-mono text-sm text-primary">&gt; stack</h2>
+      <div class="mt-6 grid gap-6 sm:grid-cols-2">
+        {stack.map((group) => (
+          <div class="rounded-xl border border-border/60 bg-muted/20 p-5">
+            <h3 class="font-semibold text-foreground">{group.title}</h3>
+            <ul class="mt-3 flex flex-wrap gap-2">
+              {group.items.map((item) => (
+                <li class="rounded-full border border-border px-3 py-1 font-mono text-xs text-muted-foreground">{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-16">
+      <h2 class="font-mono text-sm text-primary">&gt; projekty</h2>
+      <div class="mt-6 grid gap-6 sm:grid-cols-2">
+        {projects.map((project) => (
+          <article class="flex flex-col rounded-xl border border-border/60 bg-muted/20 p-5">
+            <h3 class="text-lg font-semibold text-foreground">{project.name}</h3>
+            <p class="mt-2 flex-1 leading-relaxed text-muted-foreground">{project.desc}</p>
+            <p class="mt-3 font-mono text-xs text-primary">{project.tech}</p>
+            <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+              {project.links.map((link) => (
+                <a class="text-foreground underline decoration-primary underline-offset-4 hover:text-primary" href={link.href}>{link.label} →</a>
+              ))}
+            </p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-16">
+      <h2 class="font-mono text-sm text-primary">&gt; doswiadczenie</h2>
+      <ul class="mt-6 space-y-3 leading-relaxed text-muted-foreground">
+        <li><strong class="text-foreground">Technik programista</strong> — kwalifikacje INF.03 i INF.04.</li>
+        <li><strong class="text-foreground">Praktyka: Inter-Wiedza</strong> — system kursów i kandydatów.</li>
+        <li><strong class="text-foreground">Praktyka: klient prywatny</strong> — system zarządzania nieruchomościami, a następnie płatna współpraca freelance.</li>
+        <li><strong class="text-foreground">Kontrola jakości: Exact Forestall</strong> — dbałość o szczegóły i procesy jakościowe.</li>
+      </ul>
+    </section>
+
+    <section class="mt-16 rounded-xl border border-border/60 bg-muted/20 p-6">
+      <h2 class="font-mono text-sm text-primary">&gt; kontakt</h2>
+      <p class="mt-4 leading-relaxed text-muted-foreground">Szukam pierwszej stałej pracy lub płatnego stażu jako Junior Full-Stack Developer. Najszybciej złapiesz mnie mailowo:</p>
+      <ul class="mt-4 space-y-2 text-foreground">
+        <li>E-mail: <a class="underline decoration-primary underline-offset-4 hover:text-primary" href="mailto:michal.stepczynski2006@gmail.com">michal.stepczynski2006@gmail.com</a></li>
+        <li>GitHub: <a class="underline decoration-primary underline-offset-4 hover:text-primary" href="https://github.com/CoffeeCod3r">github.com/CoffeeCod3r</a></li>
+        <li>LinkedIn: <a class="underline decoration-primary underline-offset-4 hover:text-primary" href="https://www.linkedin.com/in/michał-stępczyński-72886a359">Michał Stępczyński</a></li>
+      </ul>
+    </section>
+  </main>
+</Base>
