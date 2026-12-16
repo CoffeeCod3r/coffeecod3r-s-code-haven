@@ -1,0 +1,43 @@
+---
+import { demoSites, showcase } from "../../data/home";
+import { Badge, Button } from "../ui";
+import DemoCarousel from "../home/DemoCarousel.astro";
+import DemoSiteMock from "../home/DemoSiteMock.astro";
+const { demo } = Astro.props;
+const site = demoSites.find((s) => s.name === demo.site);
+const c = showcase.find((s) => s.title === demo.case);
+---
+{demo.kind === "carousel" && <DemoCarousel />}
+{demo.kind === "site" && site && (
+  <div class="max-w-md">
+    <DemoSiteMock d={site} />
+    <p class="mt-3 flex flex-wrap items-center gap-2 text-sm text-muted-foreground"><span class="text-foreground">{site.name}</span> <Badge tone="green">projekt demonstracyjny</Badge></p>
+  </div>
+)}
+{demo.kind === "case" && c && (
+  <div class="rounded-lg bg-card p-6 shadow-warm-sm lg:p-8">
+    <div class="flex flex-wrap items-center justify-between gap-2"><h3 class="text-step-2">{c.title}</h3><Badge tone="green">projekt demonstracyjny</Badge></div>
+    <dl class="mt-4 space-y-3 text-sm">
+      <div><dt class="font-mono text-xs uppercase text-muted-foreground">Problem</dt><dd class="mt-1">{c.problem}</dd></div>
+      <div><dt class="font-mono text-xs uppercase text-muted-foreground">Co zbudowałem</dt><dd class="mt-1">{c.built}</dd></div>
+      <div><dt class="font-mono text-xs uppercase text-primary">Co to daje</dt><dd class="mt-1">{c.benefit}</dd></div>
+    </dl>
+    <div class="mt-6"><Button href={c.demo} variant="secondary" target="_blank" rel="noopener noreferrer">Zobacz demo →</Button></div>
+  </div>
+)}
+{demo.kind === "google" && (
+  <div class="max-w-md" aria-hidden="false">
+    <div class="rounded-lg border border-border bg-surface p-5 shadow-warm-sm">
+      <p class="font-display text-step-1">Twoja firma</p>
+      <p class="mt-1 text-sm text-muted-foreground">Kategoria firmy · Opole</p>
+      <p class="mt-1 text-sm text-terminal-green">Otwarte · zamyka się o 18:00</p>
+      <div class="mt-4 flex flex-wrap gap-2 font-mono text-xs">
+        <span class="rounded-full border border-primary px-3 py-1.5 text-primary">Zadzwoń</span>
+        <span class="rounded-full border border-border px-3 py-1.5">Trasa</span>
+        <span class="rounded-full border border-border px-3 py-1.5">Strona</span>
+      </div>
+      <ul class="mt-4 space-y-1 text-sm text-muted-foreground"><li>Usługa pierwsza</li><li>Usługa druga</li><li>Usługa trzecia</li></ul>
+    </div>
+    <p class="mt-3 flex flex-wrap items-center gap-2 text-sm text-muted-foreground"><span class="text-foreground">Przykład wizytówki w Google</span> <Badge tone="green">projekt demonstracyjny</Badge></p>
+  </div>
+)}

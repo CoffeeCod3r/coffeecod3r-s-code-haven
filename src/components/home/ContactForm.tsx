@@ -16,8 +16,8 @@ const field =
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "ok"; text: string } | { kind: "error"; text: string };
 
-export default function ContactForm({ defaultSubject = "" }: { defaultSubject?: string }) {
-  const [pkg, setPkg] = useState("wizytowka");
+export default function ContactForm({ defaultSubject = "", industry = "", defaultPackage = "wizytowka" }: { defaultSubject?: string; industry?: string; defaultPackage?: string }) {
+  const [pkg, setPkg] = useState(defaultPackage);
   const [status, setStatus] = useState<Status>({ kind: "idle" });
 
   // Przyciski „Zamów…” przy pakietach wybierają pakiet w formularzu.
@@ -38,6 +38,7 @@ export default function ContactForm({ defaultSubject = "" }: { defaultSubject?: 
     const data = {
       name: String(f.get("name")),
       reply: String(f.get("reply")),
+      industry,
       package: PACKAGES.find((p) => p.value === f.get("package"))?.label ?? "",
       message: String(f.get("message")),
       consent: "Zgadzam się na kontakt w sprawie zapytania i przesłanie oferty (RODO).",
@@ -54,8 +55,8 @@ export default function ContactForm({ defaultSubject = "" }: { defaultSubject?: 
       }
       return;
     }
-    const body = [`Imię / firma: ${data.name}`, `Kontakt zwrotny: ${data.reply}`, `Pakiet: ${data.package}`, "", data.message, "", data.consent].join("\n");
-    const subject = defaultSubject || "Zapytanie o darmowy szkic";
+    const body = [`Imię / firma: ${data.name}`, `Kontakt zwrotny: ${data.reply}`, `Pakiet: ${data.package}`, ...(industry ? [`Branża: ${industry}`] : []), "", data.message, "", data.consent].join("\n");
+    const subject = defaultSubject || (industry ? `Darmowy szkic: ${industry}` : "Zapytanie o darmowy szkic");
     window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setStatus({ kind: "ok", text: "Otwieram Twój program pocztowy. Jeśli się nie otworzył, napisz na " + SITE.email + "." });
   };

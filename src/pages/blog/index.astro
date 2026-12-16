@@ -1,0 +1,28 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumbs from "../../components/seo/Breadcrumbs.astro";
+import { Card, Badge, Section } from "../../components/ui";
+import { allPosts } from "../../lib/services";
+const posts = await allPosts();
+const fmt = new Intl.DateTimeFormat("pl-PL", { dateStyle: "long" });
+---
+<Base title="Blog: strony i automatyzacje bez żargonu | CoffeeCod3r" description="Praktyczne wpisy dla właścicieli małych firm: strona czy Facebook, ile kosztuje strona, jak uzupełnić profil w Google." ogImage="/og/blog.png" ctaHref="/kontakt?temat=szkic">
+  <Breadcrumbs items={[{ name: "Strona główna", href: "/" }, { name: "Blog" }]} />
+  <Section eyebrow="blog" title="Blog" lead="Krótkie wpisy dla właścicieli firm. Bez żargonu.">
+    {posts.length === 0 ? (
+      <p class="text-muted-foreground">Pierwsze wpisy pojawią się wkrótce.</p>
+    ) : (
+      <div class="grid gap-6 md:grid-cols-2">
+        {posts.map((p, i) => (
+          <Card index={i} hoverable class="flex flex-col">
+            {p.data.draft && <Badge tone="accent">szkic</Badge>}
+            <h2 class="mt-2 text-step-2">{p.data.title}</h2>
+            <p class="mt-2 flex-1 text-muted-foreground">{p.data.description}</p>
+            <p class="mt-3 font-mono text-xs text-muted-foreground">{fmt.format(p.data.pubDate)}</p>
+            <a href={`/blog/${p.id}`} class="mt-2 inline-flex min-h-[44px] items-center font-mono text-sm text-primary underline-offset-4 hover:underline">Czytaj →</a>
+          </Card>
+        ))}
+      </div>
+    )}
+  </Section>
+</Base>

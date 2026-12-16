@@ -7,6 +7,7 @@ import os
 
 FS = "node_modules/@fontsource"
 OUT = "src/assets/fonts"
+OG_FONTS = {"inter-400", "inter-600", "fraunces-600", "jetbrains-mono-400"}
 FACES = {
     "inter-400": ("inter", "inter-{s}-400-normal"),
     "inter-600": ("inter", "inter-{s}-600-normal"),
@@ -30,3 +31,7 @@ for name, (pkg, pat) in FACES.items():
     merged.flavor = "woff2"
     out = f"{OUT}/{name}.woff2"; merged.save(out)
     print(name, os.path.getsize(out))
+    if name in OG_FONTS:  # TTF dla generatora obrazów OG (satori nie czyta woff2)
+        merged.flavor = None
+        os.makedirs("src/assets/og-fonts", exist_ok=True)
+        merged.save(f"src/assets/og-fonts/{name}.ttf")

@@ -1,0 +1,6 @@
+---
+import { getEntry } from "astro:content";
+import ServicePage from "../components/service/ServicePage.astro";
+const entry = (await getEntry("uslugi", "strony-internetowe-opole"))!;
+---
+<ServicePage entry={entry} />

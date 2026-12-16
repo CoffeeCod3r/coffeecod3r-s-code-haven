@@ -1,0 +1,125 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Breadcrumbs from "../seo/Breadcrumbs.astro";
+import JsonLd from "../seo/JsonLd.astro";
+import DemoBlock from "./DemoBlock.astro";
+import ContactForm from "../home/ContactForm";
+import { Button, Badge, Card, Section, Faq } from "../ui";
+import { SITE } from "../../data/site";
+import { allServices, serviceUrl, ogPath, type Service } from "../../lib/services";
+
+interface Props { entry: Service }
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const all = await allServices();
+const related = d.related.map((id) => all.find((s) => s.id === id)).filter(Boolean) as Service[];
+const url = new URL(serviceUrl(entry), Astro.site).toString();
+
+const crumbs = d.path
+  ? [{ name: "Strona główna", href: "/" }, { name: d.name }]
+  : [{ name: "Strona główna", href: "/" }, { name: "Usługi", href: "/uslugi" }, { name: d.name }];
+
+const serviceLd = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: d.h1,
+  description: d.description,
+  url,
+  serviceType: d.name,
+  areaServed: { "@type": "City", name: "Opole" },
+  provider: { "@type": "Organization", name: "CoffeeCod3r", url: new URL("/", Astro.site).toString(), email: SITE.email },
+  offers: {
+    "@type": "Offer",
+    priceCurrency: "PLN",
+    description: `${d.package.name}: ${d.package.priceLabel}`,
+    ...(d.package.priceFrom ? { priceSpecification: { "@type": "PriceSpecification", minPrice: d.package.priceFrom, priceCurrency: "PLN" } } : {}),
+  },
+};
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: d.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
+---
+<Base title={d.title} description={d.description} ctaHref="#formularz" ogImage={ogPath(entry)}>
+  <Fragment slot="head">
+    <JsonLd data={serviceLd} />
+    <JsonLd data={faqLd} />
+  </Fragment>
+
+  <Breadcrumbs items={crumbs} />
+
+  <!-- H1 + lead -->
+  <section class="px-6 pb-12 pt-8 lg:pb-16">
+    <div class="container-grid p-0">
+      <p class="font-mono text-sm text-terminal-green">&gt; {d.kicker}</p>
+      <h1 class="mt-3 max-w-3xl text-step-4">{d.h1}</h1>
+      <p class="mt-5 max-w-2xl text-step-1 text-muted-foreground">{d.lead}</p>
+      <div class="mt-8 flex flex-wrap items-center gap-4">
+        <Button href="#formularz" size="lg">Zamów darmowy szkic</Button>
+        <span class="font-mono text-sm text-muted-foreground">{d.package.name}: <span class="text-foreground">{d.package.priceLabel}</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 problemy -->
+  <Section eyebrow="problemy" title="Z czym się do mnie zgłaszają">
+    <div class="grid gap-6 md:grid-cols-3">
+      {d.problems.map((p, i) => (
+        <Card index={i}>
+          <h3 class="text-step-1">{p.problem}</h3>
+          <p class="mt-3 text-muted-foreground"><span class="font-mono text-sm text-primary">Rozwiązanie: </span>{p.solution}</p>
+        </Card>
+      ))}
+    </div>
+  </Section>
+
+  <!-- Pakiet i cena -->
+  <Section tone="cream" eyebrow="pakiet" title={`Pakiet ${d.package.name}`} lead={d.package.priceFrom ? "Cena „od”. Dokładną kwotę podaję po rozmowie, zanim zacznę pracę." : "Wycena po 15-minutowej rozmowie. Kwotę znasz przed startem."}>
+    <div class="max-w-xl rounded-lg bg-paper p-6 text-ink shadow-warm-cream ring-1 ring-ink/10 lg:p-8" data-reveal>
+      <p class="font-display text-step-4 font-semibold leading-none">{d.package.priceLabel}</p>
+      <ul class="mt-6 space-y-3 text-sm">
+        {d.package.includes.map((it) => <li class="flex gap-3"><span aria-hidden="true" class="font-mono text-ink-accent">✓</span><span>{it}</span></li>)}
+      </ul>
+      {d.package.note && <p class="mt-5 text-sm text-ink-muted">{d.package.note}</p>}
+      <div class="mt-6"><Button href="#formularz" data-package={d.formPackage}>Zamów darmowy szkic</Button></div>
+    </div>
+  </Section>
+
+  <!-- Demo -->
+  <Section tone="surface" eyebrow="demo" title="Tak to może wyglądać" lead="To projekt demonstracyjny. Pokazuję, jak może wyglądać Twoje rozwiązanie, zanim zaczniemy pracę.">
+    <DemoBlock demo={d.demo} />
+  </Section>
+
+  <!-- Treść -->
+  <section class="section-y px-6">
+    <div class="container-grid p-0"><div class="prose-site"><Content /></div></div>
+  </section>
+
+  <!-- FAQ -->
+  <Section id="faq" tone="surface" eyebrow="faq" title="Najczęstsze pytania">
+    <div class="max-w-3xl"><Faq client:visible items={d.faq.map((f) => ({ q: f.q, a: f.a }))} /></div>
+  </Section>
+
+  <!-- Powiązane usługi -->
+  <Section eyebrow="zobacz też" title="Powiązane usługi">
+    <div class="grid gap-6 md:grid-cols-3">
+      {related.map((r, i) => (
+        <Card index={i} hoverable class="flex flex-col">
+          <h3 class="text-step-1">{r.data.name}</h3>
+          <p class="mt-2 flex-1 text-sm text-muted-foreground">{r.data.lead}</p>
+          <a href={serviceUrl(r)} class="mt-4 inline-flex min-h-[44px] items-center font-mono text-sm text-primary underline-offset-4 hover:underline">Zobacz usługę →</a>
+        </Card>
+      ))}
+    </div>
+  </Section>
+
+  <!-- Formularz z ustawioną branżą -->
+  <Section id="formularz" tone="surface" eyebrow="darmowy szkic" title="Opisz firmę, a przygotuję szkic" lead={`Odpowiem ${SITE.reply}. Szkic dostajesz w 48 h od rozmowy.`}>
+    <div class="max-w-xl rounded-xl border border-border bg-surface-2 p-6 shadow-warm-md lg:p-8" data-reveal>
+      <ContactForm client:visible industry={d.formIndustry} defaultPackage={d.formPackage} />
+    </div>
+  </Section>
+</Base>

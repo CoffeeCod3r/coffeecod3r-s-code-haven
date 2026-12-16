@@ -187,3 +187,16 @@ main h1 { view-transition-name: page-title; }
     radial-gradient(circle 360px at 100% 100%, hsl(var(--terminal-green) / 0.06), transparent 70%),
     radial-gradient(circle 260px at 100% 50%, hsl(var(--primary) / 0.05), transparent 70%);
 }
+
+/* Treść artykułów i opisów usług (Markdown / MDX) */
+.prose-site { max-width: 42rem; }
+.prose-site > * + * { margin-top: 1rem; }
+.prose-site h2 { font-size: var(--step-2); margin-top: 2.5rem; }
+.prose-site h3 { font-size: var(--step-1); margin-top: 2rem; }
+.prose-site p, .prose-site li { color: hsl(var(--muted-foreground)); }
+.prose-site strong { color: hsl(var(--foreground)); }
+.prose-site a { color: hsl(var(--primary)); text-decoration: underline; text-underline-offset: 4px; }
+.prose-site ul { list-style: disc; padding-left: 1.25rem; }
+.prose-site ol { list-style: decimal; padding-left: 1.25rem; }
+.prose-site blockquote { border-left: 3px solid hsl(var(--primary)); padding-left: 1rem; font-style: italic; }
+.prose-site code { font-family: 'JetBrains Mono', monospace; font-size: 0.9em; }

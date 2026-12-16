@@ -1,0 +1,28 @@
+---
+// Okruszki: widoczna nawigacja + BreadcrumbList (schema.org).
+import JsonLd from "./JsonLd.astro";
+interface Crumb { name: string; href?: string }
+const { items } = Astro.props as { items: Crumb[] };
+const site = Astro.site!;
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: items.map((c, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: c.name,
+    ...(c.href ? { item: new URL(c.href, site).toString() } : { item: new URL(Astro.url.pathname, site).toString() }),
+  })),
+};
+---
+<nav aria-label="Okruszki" class="px-6 pt-24">
+  <ol class="container-grid flex flex-wrap items-center gap-x-2 gap-y-1 p-0 font-mono text-xs text-muted-foreground">
+    {items.map((c, i) => (
+      <li class="flex items-center gap-2">
+        {c.href ? <a href={c.href} class="underline-offset-4 hover:text-primary hover:underline">{c.name}</a> : <span aria-current="page" class="text-foreground">{c.name}</span>}
+        {i < items.length - 1 && <span aria-hidden="true">/</span>}
+      </li>
+    ))}
+  </ol>
+</nav>
+<JsonLd data={ld} />

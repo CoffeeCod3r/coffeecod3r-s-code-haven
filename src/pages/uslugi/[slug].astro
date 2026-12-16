@@ -1,0 +1,11 @@
+---
+import ServicePage from "../../components/service/ServicePage.astro";
+import { allServices } from "../../lib/services";
+
+export async function getStaticPaths() {
+  // Główna fraza lokalna ma własny adres: /strony-internetowe-opole
+  return (await allServices()).filter((s) => !s.data.path).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+---
+<ServicePage entry={entry} />
