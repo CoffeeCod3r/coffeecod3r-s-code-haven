@@ -218,3 +218,6 @@ main h1 { view-transition-name: page-title; }
 /* Wskaźnik wyniku (audyt) */
 .gauge-arc { transition: stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1); }
 @media (prefers-reduced-motion: reduce) { .gauge-arc { transition: none; } }
+
+/* Sekcje poniżej ekranu renderują się dopiero, gdy są blisko (mniej pracy układu przy starcie). */
+main > section.section-y:nth-of-type(n + 4) { content-visibility: auto; contain-intrinsic-size: auto 700px; }

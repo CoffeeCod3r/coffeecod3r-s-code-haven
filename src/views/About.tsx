@@ -45,7 +45,10 @@ const fadeUp = {
   transition: { duration: 0.5 },
 };
 
-const About = () => (
+type Src = { src: string; srcSet: string };
+type Photo = { avif: Src; webp: Src; width: number; height: number };
+
+const About = ({ photo }: { photo: Photo }) => (
   <PageTransition>
     <section className="pt-28 pb-20 px-6 max-w-6xl mx-auto">
       {/* Bio */}
@@ -56,11 +59,20 @@ const About = () => (
             className="w-full aspect-[3/4] max-w-xs mx-auto border-2 border-primary rounded-lg overflow-hidden bg-card shadow-[8px_8px_0_hsl(var(--primary)/0.2)]"
             style={{ transform: "rotate(-2deg)" }}
           >
-            <img
-              src="/programming.jfif"
-              alt="Stanowisko programistyczne z kodem na ekranach"
-              className="w-full h-full object-cover"
-            />
+            <picture>
+              <source type="image/avif" srcSet={photo.avif.srcSet} sizes="(min-width:1024px) 320px, 80vw" />
+              <img
+                src={photo.webp.src}
+                srcSet={photo.webp.srcSet}
+                sizes="(min-width:1024px) 320px, 80vw"
+                width={photo.width}
+                height={photo.height}
+                loading="lazy"
+                decoding="async"
+                alt="Stanowisko programistyczne z kodem na ekranach"
+                className="w-full h-full object-cover"
+              />
+            </picture>
           </div>
           <div className="flex flex-wrap gap-2 mt-6 justify-center">
             {stacks.map((s) => (
@@ -82,13 +94,9 @@ const About = () => (
           >
             {">"} about_me.txt
           </motion.p>
-          <motion.h2
-            {...fadeUp}
-            transition={{ delay: 0.1 }}
-            className="text-3xl lg:text-4xl text-foreground mb-6"
-          >
+          <h1 className="text-3xl lg:text-4xl text-foreground mb-6">
             {yearsCoding} years ago I wrote my first line of code. I haven't stopped since.
-          </motion.h2>
+          </h1>
           <motion.p
             {...fadeUp}
             transition={{ delay: 0.2 }}
@@ -115,9 +123,9 @@ const About = () => (
 
       {/* Currently brewing */}
       <motion.div {...fadeUp} className="mb-20">
-        <h3 className="text-2xl text-foreground text-center mb-8">
+        <h2 className="text-2xl text-foreground text-center mb-8">
           Currently brewing ☕
-        </h3>
+        </h2>
         <div className="grid md:grid-cols-3 gap-6">
           {brewingCards.map((card) => (
             <div
@@ -135,7 +143,7 @@ const About = () => (
 
       {/* Timeline */}
       <motion.div {...fadeUp}>
-        <h3 className="text-2xl text-foreground mb-10">The journey</h3>
+        <h2 className="text-2xl text-foreground mb-10">The journey</h2>
         <div className="relative pl-8 border-l border-border/40 space-y-10">
           {timeline.map((item, i) => (
             <motion.div

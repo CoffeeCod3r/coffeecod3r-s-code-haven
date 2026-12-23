@@ -1,0 +1,13 @@
+# Netlify: build z GitHub. Nagłówki i 301 z public/_redirects oraz dist/_headers (tworzony przy buildzie).
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[[redirects]]
+  from = "https://www.coffeecod3r.dev/*"
+  to = "https://coffeecod3r.dev/:splat"
+  status = 301
+  force = true

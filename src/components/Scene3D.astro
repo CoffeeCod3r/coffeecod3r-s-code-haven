@@ -1,11 +1,37 @@
 ---
-// Animacja 3D (wyspa ładowana leniwie): React + three.js dopiero po pierwszej interakcji
-// albo po `delay` ms od załadowania strony – hero pokazuje się od razu, bez blokowania.
+// Animacja 3D (torus knot). Najpierw statyczny SVG (generowany przy buildzie) – to także fallback.
+// three.js ładuje się leniwie (po pierwszej interakcji lub po `delay` ms) i tylko na mocniejszych urządzeniach.
 interface Props { delay?: number; class?: string }
 const { delay = 8000, class: cls = "" } = Astro.props;
+
+// Ten sam kształt co w CoffeeSceneCanvas: węzeł torusowy (p=2, q=3), rzut na płaszczyznę.
+const N = 360;
+const point = (t: number, r: number, phi: number) => {
+  const u = t * Math.PI * 2 * 2;
+  const q = (3 / 2) * u;
+  const R = 1.5, cos = Math.cos(u), sin = Math.sin(u);
+  const x = R * (2 + Math.cos(q)) * 0.5 * cos, y = R * (2 + Math.cos(q)) * 0.5 * sin, z = R * Math.sin(q) * 0.5;
+  return [50 + (x + Math.cos(phi) * r * cos) * 17, 50 + (y + Math.cos(phi) * r * sin + z * 0.15) * 17];
+};
+const paths = [0, 1, 2, 3, 4, 5].map((k) =>
+  Array.from({ length: N + 1 }, (_, i) => point(i / N, 0.45, (k * Math.PI) / 3 + (i / N) * Math.PI * 4))
+    .map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(""));
 ---
-<div data-scene data-delay={delay} class:list={["w-full h-full min-h-[300px]", cls]} role="img" aria-label="Obracający się szkielet 3D – dekoracja"></div>
+<div data-scene data-delay={delay} class:list={["w-full h-full min-h-[200px]", cls]} role="img" aria-label="Szkielet 3D w kształcie węzła (dekoracja)">
+  <svg viewBox="0 0 100 100" class="h-full w-full" aria-hidden="true" fill="none" stroke="#c8773a" stroke-width="0.25" opacity="0.5">
+    {paths.map((d) => <path d={d} />)}
+  </svg>
+</div>
 <script>
+  // Słabe urządzenie lub oszczędzanie danych/ruchu: zostaje statyczny SVG.
+  function weakDevice() {
+    const n = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean; effectiveType?: string } };
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return true;
+    if (n.connection?.saveData || /(^|-)2g|3g/.test(n.connection?.effectiveType ?? "")) return true;
+    if ((n.deviceMemory ?? 8) < 4 || (n.hardwareConcurrency ?? 8) <= 4) return true;
+    const gl = document.createElement("canvas").getContext("webgl2");
+    return !gl;
+  }
   function init() {
     document.querySelectorAll<HTMLElement>("[data-scene]:not([data-started])").forEach((scene) => {
       const delay = Number(scene.dataset.delay ?? 8000);
@@ -16,6 +42,7 @@ const { delay = 8000, class: cls = "" } = Astro.props;
         clearTimeout(timer);
         if (scene.dataset.started) return;
         scene.dataset.started = "1";
+        if (weakDevice()) return;
         import("../scripts/mountScene").then((m) => m.mountScene(scene));
       };
       events.forEach((e) => window.addEventListener(e, start, { once: true, passive: true }));

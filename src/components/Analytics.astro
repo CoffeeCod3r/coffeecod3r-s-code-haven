@@ -1,0 +1,17 @@
+---
+// Analityka bez cookies, bez banera: Umami lub Plausible (zdarzenia) i/lub Cloudflare Web Analytics (same odsłony).
+// Bez zmiennych PUBLIC_* nie ładuje się nic. Żadnych Google Analytics ani pikseli.
+const env = import.meta.env;
+const provider = env.PUBLIC_ANALYTICS_PROVIDER as "umami" | "plausible" | undefined;
+const src = env.PUBLIC_ANALYTICS_SRC as string | undefined;
+const id = env.PUBLIC_ANALYTICS_ID as string | undefined;
+const beacon = env.PUBLIC_CF_BEACON_TOKEN as string | undefined;
+const on = !!(provider && src && id);
+---
+{on && provider === "umami" && <script is:inline defer src={src} data-website-id={id}></script>}
+{on && provider === "plausible" && <script is:inline defer src={src} data-domain={id}></script>}
+{beacon && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: beacon })}></script>}
+<script>
+  import { initTracking } from "../lib/analytics";
+  initTracking();
+</script>

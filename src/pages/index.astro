@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import JsonLd from "../components/seo/JsonLd.astro";
 import Scene3D from "../components/Scene3D.astro";
 import PromoBanner from "../components/home/PromoBanner.astro";
 import DemoCarousel from "../components/home/DemoCarousel.astro";
@@ -14,6 +15,7 @@ import { trust, problems, packages, included, showcase, about, faq } from "../da
   description="Szybkie strony, menu QR i systemy, które pracują za Ciebie. Domena zawsze na Ciebie, stały termin w umowie. Darmowy szkic w 48 h. Opole i okolice."
   ctaHref="#formularz"
 >
+  <JsonLd slot="head" data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} />
   <!-- 1. Hero -->
   <section class="relative px-6 pb-12 pt-28 lg:pb-20 lg:pt-32">
     <div class="container-grid grid-12 items-center gap-y-8 p-0">
@@ -42,7 +44,7 @@ import { trust, problems, packages, included, showcase, about, faq } from "../da
   <!-- 2. Pasek zaufania -->
   <section aria-label="Dlaczego mi zaufać" class="border-y border-border/60 bg-surface px-6 py-5">
     <ul class="container-grid flex flex-wrap items-center justify-center gap-x-8 gap-y-3 p-0 font-mono text-sm text-muted-foreground">
-      {trust.map((t) => <li class="whitespace-nowrap"><span class="text-terminal-green">✓</span> {t.replace(" ✓", "")}</li>)}
+      {trust.map((t) => <li class="text-center"><span class="text-terminal-green">✓</span> {t.replace(" ✓", "")}</li>)}
     </ul>
   </section>
 
@@ -67,7 +69,7 @@ import { trust, problems, packages, included, showcase, about, faq } from "../da
     <div class="grid gap-8 pt-3 md:grid-cols-6">
       {packages.map((p, i) => (
         <div class={i < 3 ? "md:col-span-2" : "md:col-span-3"}>
-          <PricingCard client:visible id={p.id} name={p.name} price={p.price} note={p.note} description={p.description} features={p.features} featured={p.featured} badge="Polecany" cta={{ label: p.key === "systemy" ? "Poproś o wycenę" : "Zamów darmowy szkic", href: "#formularz", package: p.key }} index={i} />
+          <PricingCard id={p.id} name={p.name} price={p.price} note={p.note} description={p.description} features={p.features} featured={p.featured} badge="Polecany" cta={{ label: p.key === "systemy" ? "Poproś o wycenę" : "Zamów darmowy szkic", href: "#formularz", package: p.key }} index={i} />
         </div>
       ))}
     </div>

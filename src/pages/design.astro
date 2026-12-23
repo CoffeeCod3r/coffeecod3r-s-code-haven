@@ -39,7 +39,7 @@ const faq = [
         </div>
       ))}
     </div>
-    <div class="mt-10 overflow-x-auto rounded-lg border border-border">
+    <div tabindex="0" role="region" aria-label="Tabela kontrastów" class="mt-10 overflow-x-auto rounded-lg border border-border">
       <table class="w-full text-left text-sm">
         <caption class="sr-only">Kontrast par kolorów</caption>
         <thead class="bg-surface font-mono text-xs text-muted-foreground"><tr><th scope="col" class="p-3">Podgląd</th><th scope="col" class="p-3">Zastosowanie</th><th scope="col" class="p-3">Tekst / tło</th><th scope="col" class="p-3">Kontrast</th><th scope="col" class="p-3">AA</th></tr></thead>
@@ -103,9 +103,9 @@ const faq = [
 
   <Section tone="cream" eyebrow="pricingcard" title="Jasna sekcja „krem”" lead="Przełamanie rytmu. Wyróżnienie „najczęściej wybierany” to tylko podgląd – na prawdziwej stronie włączamy je dopiero wtedy, gdy to prawda.">
     <div class="grid gap-8 pt-3 md:grid-cols-3">
-      <PricingCard client:visible name="Pakiet A" price="000 zł" note="przykład" features={["Cecha pierwsza", "Cecha druga"]} cta={{ label: "Przycisk", href: "#" }} index={0} />
-      <PricingCard client:visible name="Pakiet B" price="000 zł" note="przykład" features={["Cecha pierwsza", "Cecha druga", "Cecha trzecia"]} cta={{ label: "Przycisk", href: "#" }} featured index={1} />
-      <PricingCard client:visible name="Pakiet C" price="000 zł" note="przykład" features={["Cecha pierwsza", "Cecha druga"]} cta={{ label: "Przycisk", href: "#" }} index={2} />
+      <PricingCard name="Pakiet A" price="000 zł" note="przykład" features={["Cecha pierwsza", "Cecha druga"]} cta={{ label: "Przycisk", href: "#" }} index={0} />
+      <PricingCard name="Pakiet B" price="000 zł" note="przykład" features={["Cecha pierwsza", "Cecha druga", "Cecha trzecia"]} cta={{ label: "Przycisk", href: "#" }} featured index={1} />
+      <PricingCard name="Pakiet C" price="000 zł" note="przykład" features={["Cecha pierwsza", "Cecha druga"]} cta={{ label: "Przycisk", href: "#" }} index={2} />
     </div>
     <div class="mt-10 max-w-3xl"><Faq client:visible tone="cream" items={faq} defaultOpen={null} /></div>
   </Section>

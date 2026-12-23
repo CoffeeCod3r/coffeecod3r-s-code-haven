@@ -1,0 +1,33 @@
+---
+// Dane firmy, osoby i witryny (schema.org) na każdej stronie. Puste pola (telefon, godziny, profile) są pomijane.
+import JsonLd from "./JsonLd.astro";
+import { SITE } from "../../data/site";
+
+const url = new URL("/", Astro.site).toString();
+const sameAs = [SITE.github, SITE.linkedin, SITE.instagram, SITE.tiktok].filter(Boolean);
+const data = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": `${url}#firma`,
+      name: SITE.name,
+      url,
+      description: "Strony internetowe, menu QR, profil firmy w Google, automatyzacje i systemy dla małych firm.",
+      image: `${url}og/home.png`,
+      logo: `${url}icon-512.png`,
+      email: SITE.email,
+      ...(SITE.phone ? { telephone: SITE.phone } : {}),
+      address: { "@type": "PostalAddress", addressLocality: "Opole", addressRegion: "opolskie", addressCountry: "PL" },
+      areaServed: SITE.area,
+      priceRange: "od 390 zł",
+      ...(SITE.hours ? { openingHours: SITE.hours } : {}),
+      founder: { "@id": `${url}#michal` },
+      sameAs,
+    },
+    { "@type": "Person", "@id": `${url}#michal`, name: "Michał", alternateName: SITE.name, jobTitle: "Programista", url: `${url}portfolio/`, worksFor: { "@id": `${url}#firma` }, homeLocation: { "@type": "City", name: "Opole" }, sameAs },
+    { "@type": "WebSite", "@id": `${url}#website`, url, name: SITE.name, inLanguage: "pl-PL", publisher: { "@id": `${url}#firma` } },
+  ],
+};
+---
+<JsonLd data={data} />

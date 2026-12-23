@@ -3,6 +3,7 @@ import { navigate } from "astro:transitions/client";
 import { Button } from "@/components/ui/Button";
 import { SITE } from "@/data/site";
 import { CONSENT_CONTACT, rodoShort } from "@/data/legal";
+import { track } from "@/lib/analytics";
 import { checkConsent, checkContact, checkRequired, sendForm } from "@/lib/forms";
 import { Field, Honeypot, SentCup, fieldCls, useTurnstile } from "@/components/forms/shared";
 
@@ -44,9 +45,10 @@ export default function ContactForm({ defaultPackage = "wizytowka", defaultIndus
     return () => document.removeEventListener("click", onClick);
   }, []);
 
-  const finish = (kind: "sent" | "mailto") => {
+  const finish = (kind: "sent" | "mailto", real = false) => {
     setState(kind);
     if (kind === "sent") {
+      if (real) track("formularz_wyslany");
       const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
       setTimeout(() => navigate("/dziekuje"), reduced ? 900 : 2300);
     }
@@ -80,7 +82,7 @@ export default function ContactForm({ defaultPackage = "wizytowka", defaultIndus
     const body = [`Imię: ${data.name}`, `Firma: ${data.company}`, `Kontakt: ${data.contact}`, `Branża: ${industry}`, `Pakiet: ${data.package}`, "", data.message, "", CONSENT_CONTACT].join("\n");
     setState("sending");
     try {
-      finish(await sendForm(data, { subject: `Darmowy szkic${industry ? `: ${industry}` : ""}`, body }));
+      finish(await sendForm(data, { subject: `Darmowy szkic${industry ? `: ${industry}` : ""}`, body }), true);
     } catch {
       setState("idle"); ts.reset();
       setErrors({ send: `Nie udało się wysłać. Spróbuj jeszcze raz albo napisz na ${SITE.email}.` });

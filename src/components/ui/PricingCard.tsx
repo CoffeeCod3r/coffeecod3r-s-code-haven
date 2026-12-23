@@ -1,5 +1,4 @@
-import { useRef, type ReactNode } from "react";
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { type ReactNode } from "react";
 import { Badge } from "./Badge";
 import { Button } from "./Button";
 import { cn } from "@/lib/utils";
@@ -18,32 +17,12 @@ type Props = {
   index?: number;
 };
 
-const MAX_TILT = 3.5; // stopnie
-
-// Karta pakietu na jasnej sekcji „krem”. Tilt 3–4° tylko dla myszy (transform), wyłączony przy reduced motion.
+// Karta pakietu na jasnej sekcji „krem”. Renderowana statycznie; tilt robi mały skrypt w Base.astro (data-tilt).
 export function PricingCard({ name, price, note, description, features, cta, featured = false, badge = "Polecany", id, index = 0 }: Props) {
-  const reduce = useReducedMotion();
-  const ref = useRef<HTMLDivElement>(null);
-  const px = useMotionValue(0);
-  const py = useMotionValue(0);
-  const rotY = useSpring(useTransform(px, [-0.5, 0.5], [-MAX_TILT, MAX_TILT]), { stiffness: 200, damping: 20 });
-  const rotX = useSpring(useTransform(py, [-0.5, 0.5], [MAX_TILT, -MAX_TILT]), { stiffness: 200, damping: 20 });
-
-  const onMove = (e: React.PointerEvent) => {
-    if (reduce || e.pointerType !== "mouse" || !ref.current) return;
-    const r = ref.current.getBoundingClientRect();
-    px.set((e.clientX - r.left) / r.width - 0.5);
-    py.set((e.clientY - r.top) / r.height - 0.5);
-  };
-  const reset = () => { px.set(0); py.set(0); };
-
   return (
     <div id={id} data-reveal style={{ ["--i" as string]: index, perspective: 900 }} className="h-full scroll-mt-24">
-      <motion.div
-        ref={ref}
-        onPointerMove={onMove}
-        onPointerLeave={reset}
-        style={reduce ? undefined : { rotateX: rotX, rotateY: rotY, transformStyle: "preserve-3d" }}
+      <div
+        data-tilt
         className={cn(
           "relative flex h-full flex-col rounded-lg bg-paper p-6 text-ink lg:p-8",
           featured ? "shadow-warm-cream ring-2 ring-primary" : "shadow-warm-cream ring-1 ring-ink/10",
@@ -75,7 +54,7 @@ export function PricingCard({ name, price, note, description, features, cta, fea
             </Button>
           </div>
         )}
-      </motion.div>
+      </div>
     </div>
   );
 }

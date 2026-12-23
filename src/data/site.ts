@@ -6,6 +6,10 @@ export const SITE = {
   email: "coffee.cod3r.business@gmail.com",
   phone: "", // uzupełnij, gdy będzie – wtedy pojawi się w stopce i na /kontakt
   github: "https://github.com/coffeecod3r",
+  instagram: "", // pełny adres profilu, np. "https://www.instagram.com/nazwa" (trafia do danych schema.org i stopki)
+  tiktok: "", // np. "https://www.tiktok.com/@nazwa"
+  hours: "", // godziny kontaktu w formacie schema.org, np. "Mo-Fr 09:00-17:00" (puste = nie publikujemy)
+  area: "Opole i okolice",
   linkedin: "https://linkedin.com/in/coffeecod3r",
   cupCursor: true, // kursor-filiżanka na desktopie – false wyłącza go całkowicie
   showTestimonials: false, // pokaż opinie dopiero, gdy będą prawdziwe (ze źródłem)

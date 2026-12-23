@@ -3,6 +3,7 @@ import { navigate } from "astro:transitions/client";
 import { Button } from "@/components/ui/Button";
 import { SITE } from "@/data/site";
 import { CONSENT_AUDIT, rodoShort } from "@/data/legal";
+import { track } from "@/lib/analytics";
 import { checkConsent, checkRequired, checkUrlOrName, isEmail, sendForm } from "@/lib/forms";
 import { Field, Honeypot, SentCup, fieldCls, useTurnstile } from "./shared";
 
@@ -80,8 +81,9 @@ export default function AuditForm() {
     setErrors(Object.fromEntries(bad));
     if (bad.length) { e.currentTarget.querySelector<HTMLElement>(`[name="${bad[0][0] === "captcha" ? "email" : bad[0][0]}"]`)?.focus(); return; }
 
-    const done = (k: "sent" | "mailto") => {
+    const done = (k: "sent" | "mailto", real = false) => {
       setState(k);
+      if (k === "sent" && real) track("audyt_wyslany");
       if (k === "sent") setTimeout(() => navigate("/dziekuje?typ=audyt"), matchMedia("(prefers-reduced-motion: reduce)").matches ? 900 : 2300);
     };
     if (f.get("website") || Date.now() - opened.current < 1500) return done("sent");
@@ -92,7 +94,7 @@ export default function AuditForm() {
     };
     const body = [`Strona / firma: ${data.target}`, `E-mail: ${email}`, psi.scores ? `PageSpeed (mobile): ${JSON.stringify(data.pagespeed)}` : "", "", CONSENT_AUDIT].filter(Boolean).join("\n");
     setState("sending");
-    try { done(await sendForm(data, { subject: "Darmowy audyt strony", body })); }
+    try { done(await sendForm(data, { subject: "Darmowy audyt strony", body }), true); }
     catch { setState("idle"); ts.reset(); setErrors({ send: `Nie udało się wysłać. Spróbuj jeszcze raz albo napisz na ${SITE.email}.` }); }
   };
 

@@ -30,7 +30,7 @@ const serviceLd = {
   url,
   serviceType: d.name,
   areaServed: { "@type": "City", name: "Opole" },
-  provider: { "@type": "Organization", name: "CoffeeCod3r", url: new URL("/", Astro.site).toString(), email: SITE.email },
+  provider: { "@id": new URL("/#firma", Astro.site).toString() },
   offers: {
     "@type": "Offer",
     priceCurrency: "PLN",

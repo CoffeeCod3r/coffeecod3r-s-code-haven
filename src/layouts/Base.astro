@@ -5,6 +5,8 @@ import Footer from "../components/Footer.astro";
 import CupCursor from "../components/ui/CupCursor.astro";
 import StickyCTA from "../components/ui/StickyCTA.astro";
 import { SITE } from "../data/site";
+import SiteSchema from "../components/seo/SiteSchema.astro";
+import Analytics from "../components/Analytics.astro";
 import { contactLinks } from "../lib/contact";
 import "../styles/tokens.css";
 import "../styles/fonts.css";
@@ -19,16 +21,22 @@ interface Props {
   noindex?: boolean;
   stickyCta?: boolean;
   ctaHref?: string;
-  /** ścieżka obrazu Open Graph (domyślnie /og/default.png) */
+  /** ścieżka obrazu Open Graph; domyślnie własny obraz strony: /og/{ścieżka}.png */
   ogImage?: string;
   ogType?: "website" | "article";
   /** "recruiter": minimalny nagłówek i stopka bez menu sprzedażowego (np. /dev) */
   variant?: "sales" | "recruiter";
 }
-const { title, description, lang = "pl", noindex = false, stickyCta = true, ctaHref, ogImage = "/og/default.png", ogType = "website", variant = "sales" } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogUrl = new URL(ogImage, Astro.site);
+const { title, description, lang = "pl", noindex = false, stickyCta = true, ctaHref, ogImage, ogType = "website", variant = "sales" } = Astro.props;
 const isRecruiter = variant === "recruiter";
+const path = Astro.url.pathname.replace(/^\/404\/?$/, "/404.html");
+const canonical = new URL(path, Astro.site);
+const slug = Astro.url.pathname.replace(/^\/|\/$/g, "") || "home";
+const ogUrl = new URL(ogImage ?? `/og/${slug}.png`, Astro.site);
+// hreflang: polska strona główna i angielskie portfolio są wzajemnymi odpowiednikami.
+const alternates = slug === "home" || slug === "portfolio"
+  ? [["pl", "/"], ["en", "/portfolio/"], ["x-default", "/"]].map(([l, p]) => ({ l, href: new URL(p, Astro.site) }))
+  : [];
 ---
 <!doctype html>
 <html lang={lang}>
@@ -43,7 +51,12 @@ const isRecruiter = variant === "recruiter";
     <link rel="preload" as="font" type="font/woff2" href={interUrl} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={frauncesUrl} crossorigin />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/png" href="/coffee-favicon.png" />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.l} href={a.href} />)}
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={ogType} />
@@ -58,6 +71,9 @@ const isRecruiter = variant === "recruiter";
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogUrl} />
+    <meta name="twitter:image:alt" content={title} />
+    {!isRecruiter && <SiteSchema />}
+    <Analytics />
     <slot name="head" />
     <script is:inline>document.documentElement.classList.add("js")</script>
     <ClientRouter />
@@ -118,6 +134,21 @@ const isRecruiter = variant === "recruiter";
         els.forEach((e) => io.observe(e));
       }
       document.addEventListener("astro:page-load", reveal);
+
+      // Delikatny tilt (3,5°) kart pakietów: tylko mysz, wyłączony przy reduced motion.
+      const calm = matchMedia("(prefers-reduced-motion: reduce)");
+      let tilted: HTMLElement | null = null;
+      const flat = () => { if (tilted) tilted.style.transform = ""; tilted = null; };
+      document.addEventListener("pointermove", (e) => {
+        const card = e.pointerType === "mouse" && !calm.matches ? (e.target as Element).closest<HTMLElement>("[data-tilt]") : null;
+        if (card !== tilted) flat();
+        if (!card) return;
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transition = "transform .15s ease-out";
+        card.style.transform = `rotateX(${-y * 7}deg) rotateY(${x * 7}deg)`;
+        tilted = card;
+      }, { passive: true });
     </script>
   </body>
 </html>

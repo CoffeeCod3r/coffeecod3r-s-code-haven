@@ -1,7 +1,24 @@
 ---
 import Base from "../layouts/Base.astro";
-import NotFound from "../views/NotFound";
+import PageHeader from "../components/seo/PageHeader.astro";
+import { Button, Card, Section } from "../components/ui";
+import { allServices, serviceUrl } from "../lib/services";
+const services = await allServices();
 ---
-<Base title="404 — CoffeeCod3r" description="Nie znaleziono strony.">
-  <NotFound client:load />
+<Base title="404: tej strony nie ma | CoffeeCod3r" description="Nie znaleziono strony. Zobacz usługi albo wróć na stronę główną." noindex stickyCta={false}>
+  <div class="pt-16">
+    <PageHeader kicker="404" title="Tej strony nie ma. Kawa się wylała." lead="Adres mógł się zmienić. Wybierz usługę albo wróć na stronę główną." />
+  </div>
+  <Section>
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {services.map((s) => (
+        <li><a href={serviceUrl(s)} class="block min-h-[52px] rounded-lg border border-border bg-surface p-4 text-foreground hover:border-primary">{s.data.name} →</a></li>
+      ))}
+    </ul>
+    <div class="mt-8 flex flex-wrap gap-4">
+      <Button href="/">Strona główna</Button>
+      <Button href="/realizacje" variant="secondary">Realizacje</Button>
+      <Button href="/kontakt" variant="secondary">Kontakt</Button>
+    </div>
+  </Section>
 </Base>

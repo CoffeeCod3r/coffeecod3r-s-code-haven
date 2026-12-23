@@ -1,7 +1,13 @@
 ---
 import Base from "../../layouts/Base.astro";
 import About from "../../views/About";
+import { getImage } from "astro:assets";
+import photo from "../../assets/programming.jpg";
+const opts = { src: photo, widths: [320, 480, 640], sizes: "(min-width:1024px) 320px, 80vw" };
+const [avif, webp] = await Promise.all([getImage({ ...opts, format: "avif" }), getImage({ ...opts, format: "webp" })]);
+const pick = (i: typeof avif) => ({ src: i.src, srcSet: i.srcSet.attribute });
+const picture = { avif: pick(avif), webp: pick(webp), width: photo.width, height: photo.height };
 ---
 <Base lang="en" title="About me — CoffeeCod3r" description="Who is CoffeeCod3r: stack, journey, INF.03 and INF.04, two internships.">
-  <About client:load />
+  <About client:load photo={picture} />
 </Base>

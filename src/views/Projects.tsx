@@ -122,7 +122,7 @@ const Projects = () => (
           <motion.article
             key={project.title}
             initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: project.dimmed ? 0.55 : 1, y: 0 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: index * 0.1, duration: 0.5 }}
             className="bg-card border-l-4 border-primary rounded-lg p-7 lg:p-8 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_8px_30px_hsl(var(--primary)/0.15)]"

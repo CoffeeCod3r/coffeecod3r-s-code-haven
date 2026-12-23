@@ -1,4 +1,4 @@
-# Cloudflare Pages / Netlify – przekierowania 301 ze starych adresów
-/about      /portfolio/o-mnie   301
-/projects   /portfolio/projekty 301
-/contact    /kontakt            301
+# Cloudflare Pages / Netlify – przekierowania 301 ze starych adresów (adresy z # obsługuje skrypt w Base.astro)
+/about      /portfolio/o-mnie    301
+/projects   /portfolio/projekty  301
+/contact    /kontakt             301

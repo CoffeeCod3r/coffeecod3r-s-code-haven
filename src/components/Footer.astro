@@ -1,10 +1,12 @@
 ---
 import { SITE } from "../data/site";
 import { contactLinks } from "../lib/contact";
+import { allServices, serviceUrl } from "../lib/services";
 import CupCursorToggle from "./ui/CupCursorToggle.astro";
+const services = await allServices();
 ---
 <footer class="relative z-10 pt-10 pb-28 md:pb-10 px-6 border-t border-border/20">
-  <div class="max-w-6xl mx-auto grid gap-6 md:grid-cols-3 text-sm">
+  <div class="max-w-6xl mx-auto grid gap-6 md:grid-cols-4 text-sm">
     <div>
       <p class="font-mono text-foreground mb-2">☕ CoffeeCod3r</p>
       <p class="text-muted-foreground">Strony, menu QR i automatyzacje dla firm z Opola i okolic.</p>
@@ -21,20 +23,22 @@ import CupCursorToggle from "./ui/CupCursorToggle.astro";
         <a href="/kontakt" class="inline-flex min-h-[44px] items-center rounded-md border border-border px-4 text-sm text-foreground hover:border-primary">Napisz</a>
       </div>
     </div>
+    <nav class="font-mono text-xs text-muted-foreground space-y-1" aria-label="Usługi">
+      <p class="text-foreground text-sm">Usługi</p>
+      {services.map((s) => <p><a class="inline-block py-2 hover:text-primary" href={serviceUrl(s)}>{s.data.name}</a></p>)}
+    </nav>
     <div class="font-mono text-xs text-muted-foreground space-y-1">
       <p class="text-foreground text-sm">Info</p>
-      <p><a class="inline-block py-2 hover:text-primary" href="/uslugi">Usługi</a></p>
+      <p><a class="inline-block py-2 hover:text-primary" href="/uslugi">Wszystkie usługi</a></p>
       <p><a class="inline-block py-2 hover:text-primary" href="/realizacje">Realizacje</a></p>
       <p><a class="inline-block py-2 hover:text-primary" href="/darmowy-audyt">Darmowy audyt</a></p>
       <p><a class="inline-block py-2 hover:text-primary" href="/blog">Blog</a></p>
       <p><a class="inline-block py-2 hover:text-primary" href="/polityka-prywatnosci">Polityka prywatności</a></p>
       <p><a class="inline-block py-2 hover:text-primary" href="/portfolio">Portfolio (EN)</a></p>
       <p><a class="inline-block py-2 hover:text-primary" href="/dev">Dla rekruterów / For recruiters</a></p>
+      {[["GitHub", SITE.github], ["LinkedIn", SITE.linkedin], ["Instagram", SITE.instagram], ["TikTok", SITE.tiktok]].filter(([, u]) => u).map(([n, u]) => <p><a class="inline-block py-2 hover:text-primary" href={u} target="_blank" rel="noopener noreferrer me">{n}</a></p>)}
       <p>INF.03 ✓ · INF.04 ✓</p>
       {SITE.cupCursor && <p><CupCursorToggle /></p>}
     </div>
   </div>
-  <p class="max-w-6xl mx-auto mt-6">
-    <a href="https://www.flaticon.com/free-icons/coffee" title="coffee icons" target="_blank" rel="noopener noreferrer" class="font-mono text-[11px] text-muted-foreground transition-colors hover:text-primary">Coffee icons created by Magnific - Flaticon</a>
-  </p>
 </footer>
