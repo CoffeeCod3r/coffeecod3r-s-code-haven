@@ -7,28 +7,39 @@
   const KEY = "cup-cursor";
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const el = document.getElementById("cup-cursor");
+  // Element szukany za każdym razem: po przejściu przez stronę bez kubka (np. /dev) powstaje nowy.
+  const cup = () => document.getElementById("cup-cursor");
   let raf = 0, x = 0, y = 0, cx = 0, cy = 0;
 
   const enabled = () => fine && !reduced && localStorage.getItem(KEY) !== "off";
-  const move = (e: PointerEvent) => { x = e.clientX; y = e.clientY; el?.classList.add("is-active"); };
-  const leave = () => el?.classList.remove("is-active");
+  // Systemowa strzałka znika tylko wtedy, gdy kubek jest naprawdę widoczny.
+  const show = (on: boolean) => {
+    cup()?.classList.toggle("is-active", on);
+    document.documentElement.classList.toggle("cup-cursor-on", on);
+  };
+  const move = (e: PointerEvent) => {
+    x = e.clientX; y = e.clientY;
+    const el = cup();
+    if (el && !el.classList.contains("is-active")) { cx = x; cy = y; }
+    show(!!el);
+  };
+  const leave = () => show(false);
   const tick = () => {
     cx += (x - cx) * 0.2; cy += (y - cy) * 0.2;
+    const el = cup();
     if (el) el.style.transform = `translate3d(${cx - 12}px, ${cy - 12}px, 0)`;
     raf = requestAnimationFrame(tick);
   };
   function apply() {
     const on = enabled();
-    document.documentElement.classList.toggle("cup-cursor-on", on);
     cancelAnimationFrame(raf);
     window.removeEventListener("pointermove", move);
     document.removeEventListener("pointerleave", leave);
-    if (on) {
+    if (on && cup()) {
       window.addEventListener("pointermove", move, { passive: true });
       document.addEventListener("pointerleave", leave);
       raf = requestAnimationFrame(tick);
-    } else el?.classList.remove("is-active");
+    } else show(false);
     document.querySelectorAll<HTMLElement>("[data-cup-toggle]").forEach((b) => {
       b.hidden = !fine;
       b.setAttribute("aria-pressed", String(on));
