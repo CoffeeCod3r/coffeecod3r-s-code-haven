@@ -176,7 +176,7 @@ const Projects = () => (
           >
             {project.featured && (
               <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-primary px-3 py-1 font-mono text-xs font-semibold text-primary-foreground">
-                <span aria-hidden="true">●</span> Latest project · currently building
+                <span aria-hidden="true">●</span> Currently building
               </p>
             )}
             <div className="flex flex-wrap gap-2 mb-4">
