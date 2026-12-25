@@ -9,7 +9,11 @@ type Project = {
   description: string;
   features?: string[];
   demo: string;
-  github: string;
+  /** brak = przycisk GitHub ukryty (np. prywatne repo) */
+  github?: string;
+  demoLabel?: string;
+  /** karta na całą szerokość, bez odznaki */
+  wide?: boolean;
   devlog?: string;
   /** wyróżniona karta (aktualnie rozwijany projekt): na całą szerokość, z odznaką */
   featured?: boolean;
@@ -17,6 +21,26 @@ type Project = {
 };
 
 const projects: Project[] = [
+  {
+    emoji: "🎁",
+    title: "Prezentoskop",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "Supabase", "Claude API (Haiku)", "Stripe (BLIK)", "Netlify"],
+    problem: "Nie wiesz, co kupić? 6 pytań i masz 5 trafionych prezentów.",
+    description:
+      "Strona, która w minutę dobiera prezent do konkretnej osoby. Odpowiadasz na kilka pytań (dla kogo, budżet, zainteresowania, styl), opcjonalnie dodajesz zdjęcie, a dostajesz 5 prawdziwych produktów z polskich sklepów z ceną i linkiem. Zbudowałem ją sam po godzinach na sezon świąteczny 2026 – działa produkcyjnie na własnej domenie, z płatnościami i programami partnerskimi. Pierwsze dane (PostHog, 30 dni do 25.12.2026): 19 aktywnych użytkowników.",
+    features: [
+      "🧭 Quiz 6 pytań → profil obdarowanego i 5 propozycji w minutę",
+      "📸 Opcjonalna analiza stylu ze zdjęcia – zdjęcie nigdy nie jest zapisywane",
+      "🛒 Prawdziwe produkty z katalogu zasilanego feedami sieci afiliacyjnych (Awin, webePartners, Ceneo)",
+      "🛡️ AI wybiera produkty tylko po ID z wcześniej dopasowanej listy – nie może wymyślić produktu",
+      "⚡ Darmowe wyszukiwanie bez AI (własny algorytm dopasowania), AI tylko gdy dodasz zdjęcie lub opis",
+      "💳 Premium „Szukaj w całym internecie” z płatnością BLIK/kartą i automatycznym zwrotem, gdy AI znajdzie mniej niż 5 produktów",
+    ],
+    demo: "https://prezentoskop.pl",
+    demoLabel: "Live",
+    github: "https://github.com/CoffeeCod3r/TrafioneShop",
+    wide: true,
+  },
   {
     emoji: "☕",
     title: "Bugaccino",
@@ -148,7 +172,7 @@ const Projects = () => (
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: index * 0.1, duration: 0.5 }}
-            className={`bg-card border-l-4 border-primary rounded-lg p-7 lg:p-8 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_8px_30px_hsl(var(--primary)/0.15)]${project.featured ? " lg:col-span-2 ring-2 ring-primary shadow-[0_8px_40px_hsl(var(--primary)/0.2)]" : ""}`}
+            className={`bg-card border-l-4 border-primary rounded-lg p-7 lg:p-8 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_8px_30px_hsl(var(--primary)/0.15)]${project.wide ? " lg:col-span-2" : ""}${project.featured ? " lg:col-span-2 ring-2 ring-primary shadow-[0_8px_40px_hsl(var(--primary)/0.2)]" : ""}`}
           >
             {project.featured && (
               <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-primary px-3 py-1 font-mono text-xs font-semibold text-primary-foreground">
@@ -194,16 +218,18 @@ const Projects = () => (
                   rel="noopener noreferrer"
                   className="font-mono text-sm bg-primary text-primary-foreground px-4 py-2 rounded-md hover:scale-[1.03] transition-transform"
                 >
-                  🔗 Live Demo
+                  🔗 {project.demoLabel ?? "Live Demo"}
                 </a>
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-mono text-sm text-muted-foreground border border-border px-4 py-2 rounded-md hover:scale-[1.03] transition-transform"
-                >
-                  🐙 GitHub
-                </a>
+                {project.github && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono text-sm text-muted-foreground border border-border px-4 py-2 rounded-md hover:scale-[1.03] transition-transform"
+                  >
+                    🐙 GitHub
+                  </a>
+                )}
                 {project.devlog && (
                   <a
                     href={project.devlog}
