@@ -10,10 +10,33 @@ type Project = {
   features?: string[];
   demo: string;
   github: string;
+  devlog?: string;
+  /** wyróżniona karta (aktualnie rozwijany projekt): na całą szerokość, z odznaką */
+  featured?: boolean;
   dimmed?: boolean;
 };
 
 const projects: Project[] = [
+  {
+    emoji: "☕",
+    title: "Bugaccino",
+    tags: ["Phaser 4", "JavaScript", "Vite", "Supabase", "Remotion", "GitHub Pages", "Game Dev"],
+    problem: "A browser game where TikTok viewers decide what gets added next.",
+    description:
+      "A 2D pixel-art survivor where a coffee mug defends the code from bugs. The game is built in public as a TikTok series: the most liked comment makes it into the game, and whoever came up with the idea gets their nickname in it. It runs on phones, tablets and computers, including TikTok's in-app browser.",
+    features: [
+      "🐛 Bugs, upgrades and bosses live in data files: a viewer's idea is often a single entry",
+      "📱 Fully responsive: virtual joystick on touch, keyboard on desktop",
+      "⚡ Object pooling and sprite atlases: smooth with 100+ enemies on a cheap phone",
+      "🎬 Series videos generated from code with Remotion templates",
+      "📊 Anonymous stats and an admin panel on Supabase",
+      "🚀 Automatic GitHub Pages deploy on every push",
+    ],
+    demo: "https://coffeecod3r.github.io/Bugaccino_GAME/?src=portfolio",
+    github: "https://github.com/CoffeeCod3r/Bugaccino_GAME",
+    devlog: "https://www.tiktok.com/@coffeecod3r",
+    featured: true,
+  },
   {
     emoji: "🎬",
     title: "EventFlow",
@@ -125,8 +148,13 @@ const Projects = () => (
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: index * 0.1, duration: 0.5 }}
-            className="bg-card border-l-4 border-primary rounded-lg p-7 lg:p-8 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_8px_30px_hsl(var(--primary)/0.15)]"
+            className={`bg-card border-l-4 border-primary rounded-lg p-7 lg:p-8 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_8px_30px_hsl(var(--primary)/0.15)]${project.featured ? " lg:col-span-2 ring-2 ring-primary shadow-[0_8px_40px_hsl(var(--primary)/0.2)]" : ""}`}
           >
+            {project.featured && (
+              <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-primary px-3 py-1 font-mono text-xs font-semibold text-primary-foreground">
+                <span aria-hidden="true">●</span> Latest project · currently building
+              </p>
+            )}
             <div className="flex flex-wrap gap-2 mb-4">
               {project.tags.map((tag) => (
                 <span
@@ -176,6 +204,16 @@ const Projects = () => (
                 >
                   🐙 GitHub
                 </a>
+                {project.devlog && (
+                  <a
+                    href={project.devlog}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono text-sm text-muted-foreground border border-border px-4 py-2 rounded-md hover:scale-[1.03] transition-transform"
+                  >
+                    🎵 Devlog on TikTok
+                  </a>
+                )}
               </div>
             )}
 

@@ -12,7 +12,7 @@ const contactLinks = [
   ...(direct.whatsapp ? [{ icon: "✆", label: "WhatsApp", value: "Napisz na WhatsApp", href: direct.whatsapp }] : []),
   ...(direct.messenger ? [{ icon: "✉", label: "Messenger", value: "Napisz na Messengerze", href: direct.messenger }] : []),
   { icon: "⌥", label: "GitHub", value: "github.com/coffeecod3r", href: SITE.github },
-  { icon: "in", label: "LinkedIn", value: "/in/coffeecod3r", href: SITE.linkedin },
+  { icon: "in", label: "LinkedIn", value: "Michał Stępczyński", href: SITE.linkedin },
 ];
 
 const Contact = () => {

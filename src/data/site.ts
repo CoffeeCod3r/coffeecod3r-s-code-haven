@@ -10,7 +10,7 @@ export const SITE = {
   tiktok: "", // np. "https://www.tiktok.com/@nazwa"
   hours: "", // godziny kontaktu w formacie schema.org, np. "Mo-Fr 09:00-17:00" (puste = nie publikujemy)
   area: "Opole i okolice",
-  linkedin: "https://linkedin.com/in/coffeecod3r",
+  linkedin: "https://www.linkedin.com/in/micha%C5%82-st%C4%99pczy%C5%84ski-72886a359/",
   cupCursor: true, // kursor-filiżanka na desktopie – false wyłącza go całkowicie
   showTestimonials: false, // pokaż opinie dopiero, gdy będą prawdziwe (ze źródłem)
   // Formularz: bez endpointu otwiera wiadomość w programie pocztowym (mailto).
